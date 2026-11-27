@@ -3,24 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monochrome Chess</title>
+  <title>Monochrome Chess — Dark Green Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neutral: {
+              50:  '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#a7cbb8',
+              400: '#7aa891',
+              500: '#53826b',
+              600: '#2d5a43',
+              700: '#1f4532',
+              800: '#153224',
+              900: '#0c2117',
+              950: '#06140d'
+            }
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #0a0a0a;
-      --bg-secondary: #141414;
-      --bg-tertiary: #1f1f1f;
-      --border-color: #2e2e2e;
-      --text-primary: #fafafa;
-      --text-secondary: #a3a3a3;
-      --sq-light: #f2f2f2;
-      --sq-dark: #262626;
-      --sq-selected: #737373;
-      --sq-last-light: #d4d4d4;
-      --sq-last-dark: #404040;
+      --bg-primary: #06140d;
+      --bg-secondary: #0c2117;
+      --bg-tertiary: #153224;
+      --border-color: #1f4532;
+      --text-primary: #ecfdf5;
+      --text-secondary: #7aa891;
+      --sq-light: #dce8dc;
+      --sq-dark: #1f4d36;
+      --sq-selected: #438a65;
+      --sq-last-light: #b8d8be;
+      --sq-last-dark: #2c6b4b;
     }
 
     * {
@@ -52,12 +75,12 @@
       aspect-ratio: 1 / 1;
       width: 100%;
       max-width: min(86vw, 560px);
-      border: 2px solid #ffffff;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px #262626;
+      border: 2px solid #3c7a59;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px #153224;
       border-radius: 4px;
       overflow: hidden;
       position: relative;
-      background: #171717;
+      background: #0c2117;
     }
 
     .square {
@@ -71,36 +94,36 @@
 
     .square.light {
       background-color: var(--sq-light);
-      color: #171717;
+      color: #0b2417;
     }
 
     .square.dark {
       background-color: var(--sq-dark);
-      color: #f5f5f5;
+      color: #ecfdf5;
     }
 
     /* Last move highlight */
     .square.light.last-move {
-      background-color: #d6d6d6;
+      background-color: var(--sq-last-light);
     }
     .square.dark.last-move {
-      background-color: #3d3d3d;
+      background-color: var(--sq-last-dark);
     }
 
     /* Selected square */
     .square.selected {
-      background-color: #8a8a8a !important;
+      background-color: var(--sq-selected) !important;
     }
 
     /* Check highlight */
     .square.in-check {
-      background: radial-gradient(circle, #ffffff 10%, #525252 65%, #000000 100%) !important;
+      background: radial-gradient(circle, #fef08a 10%, #15803d 65%, #052e16 100%) !important;
       animation: pulseCheck 1.4s infinite alternate;
     }
 
     @keyframes pulseCheck {
-      from { box-shadow: inset 0 0 10px #ffffff; }
-      to { box-shadow: inset 0 0 22px #000000; }
+      from { box-shadow: inset 0 0 10px #bbf7d0; }
+      to { box-shadow: inset 0 0 22px #052e16; }
     }
 
     /* Valid move indicators */
@@ -190,27 +213,27 @@
       width: 5px;
     }
     .custom-scroll::-webkit-scrollbar-track {
-      background: #121212;
+      background: #06140d;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: #333333;
+      background: #1f4532;
       border-radius: 9999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #525252;
+      background: #2d5a43;
     }
 
     /* Button Aesthetics */
     .btn-mono {
-      background: linear-gradient(180deg, #242424 0%, #171717 100%);
-      border: 1px solid #383838;
-      color: #f5f5f5;
+      background: linear-gradient(180deg, #153224 0%, #0c2117 100%);
+      border: 1px solid #1f4532;
+      color: #ecfdf5;
       transition: all 0.15s ease;
       box-shadow: 0 2px 4px rgba(0,0,0,0.4);
     }
     .btn-mono:hover:not(:disabled) {
-      background: linear-gradient(180deg, #303030 0%, #202020 100%);
-      border-color: #737373;
+      background: linear-gradient(180deg, #1b402e 0%, #112d1f 100%);
+      border-color: #3c7a59;
       transform: translateY(-1px);
     }
     .btn-mono:active:not(:disabled) {
@@ -222,16 +245,159 @@
     }
 
     .btn-mono-active {
-      background: #ffffff !important;
-      color: #0a0a0a !important;
-      border-color: #ffffff !important;
+      background: #22c55e !important;
+      color: #052e16 !important;
+      border-color: #4ade80 !important;
       font-weight: 600;
     }
 
     /* Modal Backdrop */
     .modal-backdrop {
-      background-color: rgba(0, 0, 0, 0.82);
+      background-color: rgba(3, 12, 7, 0.84);
       backdrop-filter: blur(4px);
+    }
+
+    /* Navigation Tabs */
+    .nav-tab {
+      color: #7aa891;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover {
+      color: #ecfdf5;
+      background-color: rgba(34, 197, 94, 0.1);
+    }
+    .nav-tab-active {
+      background-color: #22c55e !important;
+      color: #052e16 !important;
+      font-weight: 600;
+      box-shadow: 0 1px 8px rgba(34, 197, 94, 0.28);
+    }
+
+    /* Streak Pill */
+    @keyframes streakPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .streak-pop {
+      animation: streakPop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Review Evaluation Bar */
+    .eval-bar-outer {
+      width: 22px;
+      background-color: #0c2117;
+      border: 1px solid #1f4532;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .eval-bar-fill {
+      width: 100%;
+      background-color: #dcfce7;
+      transition: height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Review Square Classification Badge */
+    .sq-grade-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 3px;
+      border-radius: 9999px;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 18px;
+      text-align: center;
+      z-index: 5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+    }
+
+    /* Classification Badge Styles (Monochrome Chess.com-inspired) */
+    .grade-brilliant { background: #ffffff; color: #000000; border: 1.5px solid #000000; box-shadow: 0 0 8px rgba(255,255,255,0.65); }
+    .grade-great { background: #e5e5e5; color: #0a0a0a; border: 1px solid #ffffff; }
+    .grade-best { background: #d4d4d4; color: #0a0a0a; border: 1px solid #fafafa; }
+    .grade-excellent { background: #404040; color: #fafafa; border: 1px solid #737373; }
+    .grade-good { background: #262626; color: #e5e5e5; border: 1px solid #525252; }
+    .grade-book { background: #1f1f1f; color: #d4d4d4; border: 1px solid #525252; }
+    .grade-inaccuracy { background: #262626; color: #f5f5f5; border: 1.5px dashed #d4d4d4; }
+    .grade-mistake { background: #171717; color: #ffffff; border: 1.5px solid #ffffff; }
+    .grade-blunder { background: #000000; color: #ffffff; border: 2px solid #ffffff; outline: 1px solid #525252; }
+
+    /* Review Best-Move Arrow Overlay */
+    .board-arrow-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Player Chess Clocks */
+    .clock-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.15s ease;
+    }
+    .clock-active {
+      background-color: #22c55e;
+      color: #052e16;
+      border-color: #4ade80;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.25);
+    }
+    .clock-inactive {
+      background-color: #06140d;
+      color: #7aa891;
+      border-color: #1f4532;
+    }
+    @keyframes clockLowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+      50% { box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15); }
+    }
+    .clock-low {
+      animation: clockLowPulse 1s infinite;
+    }
+    .clock-flagged {
+      background-color: #0c2117 !important;
+      color: #bbf7d0 !important;
+      border-color: #4ade80 !important;
+      text-decoration: line-through;
+    }
+
+    /* Live In-Person AI Companion Stream */
+    .ai-companion-card {
+      background: linear-gradient(180deg, #0e261a 0%, #07160e 100%);
+      border: 1px solid #1f4532;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .voice-pulse {
+      animation: voiceWave 1.2s infinite ease-in-out;
+    }
+    @keyframes voiceWave {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .companion-bubble-user {
+      background: #153224;
+      color: #ecfdf5;
+      border-radius: 10px 10px 2px 10px;
+    }
+    .companion-bubble-ai {
+      background: #dcfce7;
+      color: #052e16;
+      border-radius: 10px 10px 10px 2px;
+      font-weight: 500;
     }
   </style>
 </head>
@@ -239,9 +405,9 @@
 
   <!-- Top Header -->
   <header class="w-full border-b border-neutral-800 bg-neutral-950/90 backdrop-blur-md sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded bg-white text-black flex items-center justify-center font-bold text-lg shadow-sm">
+        <div class="w-8 h-8 rounded bg-white text-black flex items-center justify-center font-bold text-lg shadow-sm cursor-pointer" onclick="switchTab('play')">
           ♞
         </div>
         <div>
@@ -250,8 +416,33 @@
         </div>
       </div>
 
-      <!-- Mode & Difficulty Controls -->
-      <div class="flex flex-wrap items-center gap-2">
+      <!-- Primary Navigation Tabs + Streak Pill -->
+      <div class="flex items-center gap-2 order-3 sm:order-2 w-full sm:w-auto justify-between sm:justify-center">
+        <nav class="inline-flex rounded-lg p-1 bg-neutral-900 border border-neutral-800" aria-label="Primary Tabs">
+          <button id="tabPlayBtn" class="nav-tab nav-tab-active px-3 py-1.5 text-xs rounded-md flex items-center gap-1.5" onclick="switchTab('play')">
+            <span>Play</span>
+          </button>
+          <button id="tabReviewBtn" class="nav-tab px-3 py-1.5 text-xs rounded-md flex items-center gap-1.5" onclick="switchTab('review')">
+            <span>Review</span>
+            <span id="reviewReadyDot" class="hidden w-1.5 h-1.5 rounded-full bg-white"></span>
+          </button>
+          <button id="tabProfileBtn" class="nav-tab px-3 py-1.5 text-xs rounded-md flex items-center gap-1.5" onclick="switchTab('profile')">
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <!-- Consecutive Plays Streak Icon -->
+        <button id="headerStreakBtn" onclick="switchTab('profile')" title="Consecutive Plays Streak" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-white transition text-xs font-semibold text-white">
+          <svg id="headerStreakIcon" class="w-4 h-4 text-neutral-400 transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.75 2.25c.41 3.06-1.17 5.2-2.93 7.03-.94.98-1.82 1.9-2.25 3.1-.35.97-.36 2.13.11 3.12-.77-.52-1.36-1.34-1.58-2.32-.99 1.25-1.6 2.86-1.6 4.57 0 3.73 3.14 6.75 7.25 6.75 4.24 0 7.75-3.27 7.75-7.5 0-3.26-1.84-5.73-3.68-7.82-.98-1.12-1.93-2.19-2.41-3.51-.22-.61-.42-1.91-.66-3.42z"/>
+          </svg>
+          <span id="headerStreakCount" class="mono-font">0</span>
+          <span class="hidden md:inline text-[10px] uppercase tracking-wider text-neutral-400">Streak</span>
+        </button>
+      </div>
+
+      <!-- Mode & Difficulty Controls (Play Tab) -->
+      <div id="playHeaderControls" class="flex flex-wrap items-center gap-2 order-2 sm:order-3">
         <div class="inline-flex rounded-lg p-1 bg-neutral-900 border border-neutral-800" role="group">
           <button id="modeAiBtn" class="px-3 py-1.5 text-xs rounded-md transition btn-mono-active" onclick="setGameMode('ai')">
             vs AI
@@ -259,6 +450,18 @@
           <button id="modePvpBtn" class="px-3 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setGameMode('pvp')">
             2 Players
           </button>
+        </div>
+
+        <!-- AI Model Selection Dropdown -->
+        <div id="aiModelGroup" class="relative inline-flex items-center">
+          <button id="aiModelSelectBtn" onclick="toggleAiModelDropdown()" class="btn-mono px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 border border-neutral-700 hover:border-white">
+            <span id="aiModelIcon" class="text-sm">⚡</span>
+            <span id="aiModelName" class="font-semibold">DeepMono v4</span>
+            <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="aiModelDropdownMenu" class="hidden absolute top-full mt-1.5 left-0 z-50 w-64 bg-neutral-900 border border-neutral-700 rounded-xl shadow-2xl p-1.5 space-y-1">
+            <!-- Dynamically populated -->
+          </div>
         </div>
 
         <div id="difficultyGroup" class="inline-flex rounded-lg p-1 bg-neutral-900 border border-neutral-800">
@@ -277,12 +480,28 @@
           <span id="sideIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-white border border-neutral-500 inline-block"></span>
           <span id="sideIndicatorText">Play: White</span>
         </button>
+
+        <!-- In-Person AI Live Mode Button -->
+        <button id="inPersonCompanionToggleBtn" onclick="toggleInPersonCompanion()" class="btn-mono px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-neutral-700 hover:border-white text-white">
+          <span class="w-2 h-2 rounded-full bg-neutral-500" id="inPersonLiveDot"></span>
+          <span>In-Person AI</span>
+        </button>
+
+        <!-- Time Control Selector -->
+        <div id="timerGroup" class="inline-flex items-center rounded-lg p-1 bg-neutral-900 border border-neutral-800" role="group" aria-label="Time Control">
+          <span class="px-1.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 hidden md:inline">Time</span>
+          <button id="time10Btn" class="px-2 py-1.5 text-xs rounded-md transition btn-mono-active" onclick="setTimeControl(10)">10m</button>
+          <button id="time20Btn" class="px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setTimeControl(20)">20m</button>
+          <button id="time30Btn" class="px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setTimeControl(30)">30m</button>
+          <button id="time60Btn" class="px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setTimeControl(60)">60m</button>
+          <button id="time0Btn" class="px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setTimeControl(0)" title="No Time Limit">&infin;</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-8 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 lg:gap-10">
+  <!-- Play View -->
+  <main id="playView" class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-8 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 lg:gap-10">
 
     <!-- Left / Center: Board Column -->
     <div class="flex flex-col items-center w-full max-w-[560px]">
@@ -303,7 +522,10 @@
             <div id="topCaptured" class="flex items-center flex-wrap gap-0.5 min-h-[18px] mt-0.5 text-neutral-300"></div>
           </div>
         </div>
-        <div id="topAdvantage" class="mono-font text-xs text-neutral-400 font-medium"></div>
+        <div class="flex items-center gap-2.5">
+          <div id="topAdvantage" class="mono-font text-xs text-neutral-400 font-medium"></div>
+          <div id="topClock" class="clock-box clock-inactive border rounded-md px-2.5 py-1 text-sm sm:text-base font-bold min-w-[74px] text-center">10:00</div>
+        </div>
       </div>
 
       <!-- Chessboard Container -->
@@ -325,28 +547,35 @@
             <div id="bottomCaptured" class="flex items-center flex-wrap gap-0.5 min-h-[18px] mt-0.5 text-neutral-300"></div>
           </div>
         </div>
-        <div id="bottomAdvantage" class="mono-font text-xs text-neutral-400 font-medium"></div>
+        <div class="flex items-center gap-2.5">
+          <div id="bottomAdvantage" class="mono-font text-xs text-neutral-400 font-medium"></div>
+          <div id="bottomClock" class="clock-box clock-active border rounded-md px-2.5 py-1 text-sm sm:text-base font-bold min-w-[74px] text-center">10:00</div>
+        </div>
       </div>
 
       <!-- Primary Action Controls Below Board -->
-      <div class="w-full grid grid-cols-3 gap-2.5 mt-4">
-        <button id="undoBtn" onclick="undoMove()" class="btn-mono py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+      <div class="w-full grid grid-cols-4 gap-2 mt-4">
+        <button id="undoBtn" onclick="undoMove()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
-          Undo
+          <span class="hidden sm:inline">Undo</span>
         </button>
-        <button id="flipBtn" onclick="flipBoard()" class="btn-mono py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+        <button id="flipBtn" onclick="flipBoard()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
-          Flip Board
+          <span class="hidden sm:inline">Flip</span>
         </button>
-        <button id="resetBtn" onclick="resetGame()" class="btn-mono py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+        <button id="resignBtn" onclick="resignGame()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2z"/></svg>
+          <span class="hidden sm:inline">Resign</span>
+        </button>
+        <button id="resetBtn" onclick="resetGame()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          New Game
+          <span class="hidden sm:inline">New Game</span>
         </button>
       </div>
     </div>
 
-    <!-- Right Column: Game Status & Move History -->
-    <aside class="w-full max-w-[560px] lg:w-80 flex flex-col gap-4">
+    <!-- Right Column: Game Status, In-Person AI Companion & Move History -->
+    <aside class="w-full max-w-[560px] lg:w-84 flex flex-col gap-4">
       
       <!-- Status Card -->
       <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow-lg">
@@ -358,6 +587,61 @@
         </div>
         <p id="statusMessage" class="text-base font-semibold text-white">White to move</p>
         <p id="subStatusMessage" class="text-xs text-neutral-400 mt-1">Select a piece to view legal moves.</p>
+        <button id="postGameReviewBtn" onclick="openLatestReview()" class="hidden mt-3 w-full py-2 rounded-lg text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Game Review</span>
+        </button>
+      </div>
+
+      <!-- Real-Time In-Person AI Companion Card -->
+      <div id="inPersonCompanionCard" class="ai-companion-card p-3.5 shadow-xl border border-neutral-700">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-neutral-800">
+          <div class="flex items-center gap-2">
+            <div id="companionAvatar" class="w-6 h-6 rounded-md bg-white text-black flex items-center justify-center text-xs font-bold">
+              ⚡
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span id="companionTitle" class="text-xs font-semibold text-white">In-Person AI Companion</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              </div>
+              <p id="companionSubtitle" class="text-[10px] text-neutral-400">Live Voice & Tactical Banter</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="voiceToggleBtn" onclick="toggleCompanionSpeech()" class="px-2 py-1 rounded text-[10px] font-medium border border-neutral-700 text-neutral-300 hover:text-white" title="Toggle AI Voice Audio">
+              🔊 Voice: ON
+            </button>
+            <button onclick="toggleInPersonCompanion()" class="px-1.5 py-1 text-xs text-neutral-400 hover:text-white" title="Minimize/Close Companion">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Audio Waveform Animation -->
+        <div id="companionWaveform" class="h-6 flex items-center justify-center gap-1 my-1.5 opacity-80">
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.1s; height: 12px;"></span>
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.3s; height: 18px;"></span>
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.2s; height: 10px;"></span>
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.4s; height: 15px;"></span>
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.15s; height: 8px;"></span>
+        </div>
+
+        <!-- Live Dialogue Stream -->
+        <div id="companionChatStream" class="space-y-2 max-h-36 overflow-y-auto custom-scroll text-xs p-1">
+          <div class="companion-bubble-ai p-2.5">
+            "I'm seated across from you! Let's play. Make your move or talk to me anytime."
+          </div>
+        </div>
+
+        <!-- Interactive Voice / Text Input -->
+        <form onsubmit="handleUserCompanionMessage(event)" class="mt-2.5 flex items-center gap-1.5 pt-2 border-t border-neutral-800/80">
+          <input id="companionUserInput" type="text" placeholder="Speak or type to your opponent..." class="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-white" />
+          <button type="submit" class="btn-mono px-2.5 py-1.5 rounded-lg text-xs font-semibold">Send</button>
+          <button type="button" id="companionMicBtn" onclick="toggleMicInput()" class="btn-mono px-2 py-1.5 rounded-lg text-xs" title="Mic speech recognition">
+            🎙️
+          </button>
+        </form>
       </div>
 
       <!-- Move History Log -->
@@ -381,6 +665,185 @@
     </aside>
   </main>
 
+  <!-- Profile View -->
+  <section id="profileView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <div id="profileContent" class="space-y-6">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Game Review View (Chess.com-inspired) -->
+  <section id="reviewView" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <div id="reviewEmptyState" class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-10 text-center max-w-lg mx-auto my-8">
+      <div class="w-12 h-12 rounded-xl bg-neutral-800 border border-neutral-700 text-white mx-auto flex items-center justify-center text-2xl mb-4">
+        ★
+      </div>
+      <h2 class="text-lg font-semibold text-white mb-2">No Match Selected for Review</h2>
+      <p class="text-xs text-neutral-400 leading-relaxed mb-6">
+        Finish a chess match (by checkmate, resignation, or draw) to unlock a full Chess.com-style move-by-move Game Review with accuracy scores, mistakes, blunders, and best-move suggestions.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="switchTab('play')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition">
+          Back to Board
+        </button>
+        <button onclick="switchTab('profile')" class="btn-mono px-4 py-2 rounded-lg text-xs font-medium">
+          View Match History
+        </button>
+      </div>
+    </div>
+
+    <div id="reviewWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-12 items-start gap-5 xl:gap-6">
+      <!-- Left Column: Eval Bar + Review Board + Controls -->
+      <div class="lg:col-span-5 flex flex-col items-center w-full max-w-[590px] mx-auto lg:mx-0">
+        <!-- Top Player Bar in Review -->
+        <div class="w-full flex items-center justify-between bg-neutral-900/90 border border-neutral-800 rounded-lg px-3.5 py-2 mb-2.5">
+          <div class="flex items-center gap-2.5">
+            <div id="revTopAvatar" class="w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white">♚</div>
+            <div>
+              <span id="revTopName" class="text-sm font-medium text-white">Black</span>
+              <span id="revTopAcc" class="ml-2 mono-font text-[11px] px-2 py-0.5 rounded bg-neutral-800 border border-neutral-700 text-neutral-200">--%</span>
+            </div>
+          </div>
+          <span id="revTopEvalBadge" class="mono-font text-xs text-neutral-400"></span>
+        </div>
+
+        <!-- Eval Bar + Board Wrapper -->
+        <div class="w-full flex items-stretch justify-start gap-2.5">
+          <div id="reviewEvalBar" class="eval-bar-outer" title="Position Evaluation">
+            <div id="reviewEvalFill" class="eval-bar-fill" style="height: 50%;"></div>
+            <span id="reviewEvalText" class="absolute inset-x-0 top-1.5 text-center mono-font text-[9px] font-bold text-neutral-300 mix-blend-difference pointer-events-none">0.0</span>
+          </div>
+          <div class="relative w-full max-w-[560px]">
+            <div id="reviewBoard" class="chess-board" aria-label="Review Chess Board"></div>
+            <svg id="reviewArrowSvg" class="board-arrow-overlay" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+
+        <!-- Bottom Player Bar in Review -->
+        <div class="w-full flex items-center justify-between bg-neutral-900/90 border border-neutral-800 rounded-lg px-3.5 py-2 mt-2.5">
+          <div class="flex items-center gap-2.5">
+            <div id="revBottomAvatar" class="w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black">♔</div>
+            <div>
+              <span id="revBottomName" class="text-sm font-medium text-white">White</span>
+              <span id="revBottomAcc" class="ml-2 mono-font text-[11px] px-2 py-0.5 rounded bg-white text-black font-semibold">--%</span>
+            </div>
+          </div>
+          <span id="revBottomPlyLabel" class="mono-font text-xs text-neutral-400">Start</span>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="w-full grid grid-cols-6 gap-2 mt-3">
+          <button onclick="reviewStepTo(0)" id="revStartBtn" class="btn-mono py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center" title="Start (Home)">|&lt;</button>
+          <button onclick="reviewStepBy(-1)" id="revPrevBtn" class="btn-mono py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center" title="Previous Move (Left Arrow)">&lt;</button>
+          <button onclick="reviewStepBy(1)" id="revNextBtn" class="btn-mono py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center" title="Next Move (Right Arrow)">&gt;</button>
+          <button onclick="reviewStepToEnd()" id="revEndBtn" class="btn-mono py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center" title="End (End)">&gt;|</button>
+          <button onclick="flipReviewBoard()" class="btn-mono py-2.5 rounded-lg text-xs font-medium flex items-center justify-center" title="Flip Board">Flip</button>
+          <button onclick="jumpToNextMistake()" id="revNextMistakeBtn" class="py-2.5 px-2 rounded-lg text-[11px] font-semibold bg-white text-black hover:bg-neutral-200 transition flex items-center justify-center gap-1" title="Jump to next mistake or blunder">
+            <span>Mistake</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side: Two-Column Match Review Panels (eliminates dead space) -->
+      <aside class="lg:col-span-7 w-full grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        <!-- Middle Column: Accuracy, Eval Graph, Coach Feedback & Classification Breakdown -->
+        <div class="flex flex-col gap-3.5">
+          <!-- Analysis Progress Banner -->
+          <div id="reviewProgressBox" class="hidden bg-neutral-900/90 border border-neutral-700 rounded-xl p-3.5">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-semibold text-white">Analyzing Match...</span>
+              <span id="reviewProgressPct" class="mono-font text-neutral-300">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+              <div id="reviewProgressBar" class="h-full bg-white transition-all duration-150" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Accuracy & Eval Graph Card -->
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow-lg">
+            <div class="flex items-center justify-between mb-2.5">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Game Review</span>
+                <h3 id="reviewMatchResult" class="text-sm font-semibold text-white mt-0.5">Match Analysis</h3>
+              </div>
+              <span id="reviewGameRating" class="mono-font text-[11px] px-2 py-1 rounded-md bg-neutral-800 border border-neutral-700 text-neutral-200">Est. --</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+              <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-2 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-neutral-400">White Accuracy</div>
+                <div id="revWhiteAccuracyCard" class="mono-font text-lg font-bold text-white mt-0.5">--%</div>
+              </div>
+              <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-2 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-neutral-400">Black Accuracy</div>
+                <div id="revBlackAccuracyCard" class="mono-font text-lg font-bold text-white mt-0.5">--%</div>
+              </div>
+            </div>
+
+            <!-- Evaluation Graph -->
+            <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-2">
+              <div class="flex items-center justify-between text-[10px] text-neutral-500 mb-1 px-1">
+                <span>Evaluation Graph</span>
+                <span>Click move to jump</span>
+              </div>
+              <svg id="reviewEvalGraph" class="w-full h-14 cursor-pointer" viewBox="0 0 320 64" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <!-- Chess.com Coach Feedback Card -->
+          <div id="reviewCoachCard" class="bg-neutral-900/90 border border-neutral-700 rounded-xl p-4 shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span id="coachGradePill" class="px-2 py-0.5 rounded-full text-[11px] font-bold grade-best">START</span>
+                <span id="coachMoveTitle" class="mono-font text-sm font-semibold text-white">Starting Position</span>
+              </div>
+              <span id="coachEvalDelta" class="mono-font text-xs text-neutral-400">0.0</span>
+            </div>
+            <p id="coachExplanation" class="text-xs text-neutral-300 leading-relaxed">
+              Step forward through the match or click "Mistake &rarr;" to inspect inaccuracies, mistakes, and blunders.
+            </p>
+            <div id="coachBestMoveRow" class="hidden mt-3 pt-2.5 border-t border-neutral-800 flex items-center justify-between gap-2">
+              <div class="text-xs">
+                <span class="text-neutral-400">Best move: </span>
+                <span id="coachBestMoveNotation" class="mono-font font-semibold text-white"></span>
+              </div>
+              <button id="coachToggleArrowBtn" onclick="toggleBestMoveArrow()" class="btn-mono px-2.5 py-1 rounded text-[11px] font-medium">
+                Hide Arrow
+              </button>
+            </div>
+          </div>
+
+          <!-- Move Classification Breakdown -->
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-3.5 shadow-lg">
+            <div class="grid grid-cols-12 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 pb-1.5 border-b border-neutral-800">
+              <div class="col-span-6">Classification</div>
+              <div class="col-span-3 text-center">White</div>
+              <div class="col-span-3 text-center">Black</div>
+            </div>
+            <div id="reviewClassCounts" class="divide-y divide-neutral-800/60 text-xs mt-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Far-Right Column: Full-Height Move List / Mistakes Filter -->
+        <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow-lg flex flex-col h-[340px] lg:h-[680px]">
+          <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-neutral-800">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-300">Move Breakdown</span>
+            <div class="inline-flex rounded-md p-0.5 bg-neutral-950 border border-neutral-800 text-[10px]">
+              <button id="revFilterAllBtn" onclick="setReviewFilter('all')" class="px-2 py-1 rounded btn-mono-active">All</button>
+              <button id="revFilterMistakesBtn" onclick="setReviewFilter('mistakes')" class="px-2 py-1 rounded text-neutral-400 hover:text-white">Mistakes</button>
+            </div>
+          </div>
+          <div id="reviewMoveList" class="flex-1 overflow-y-auto custom-scroll space-y-1 pr-1 text-xs">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- Pawn Promotion Modal -->
   <div id="promotionModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="bg-neutral-900 border border-neutral-700 rounded-2xl p-6 max-w-xs w-full shadow-2xl text-center">
@@ -399,14 +862,20 @@
         ♔
       </div>
       <h2 id="gameOverTitle" class="text-xl font-bold text-white mb-1">Checkmate</h2>
-      <p id="gameOverSubtitle" class="text-sm text-neutral-300 mb-6">White wins the game.</p>
-      <div class="flex gap-3">
-        <button onclick="closeGameOverModal()" class="btn-mono flex-1 py-2.5 rounded-lg text-xs font-medium">
-          Review Board
+      <p id="gameOverSubtitle" class="text-sm text-neutral-300 mb-5">White wins the game.</p>
+      <div class="flex flex-col gap-2.5">
+        <button onclick="openLatestReview()" class="w-full py-2.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition flex items-center justify-center gap-1.5">
+          <span>★</span>
+          <span>Game Review (Analyze Mistakes)</span>
         </button>
-        <button onclick="resetGame()" class="flex-1 py-2.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition">
-          Play Again
-        </button>
+        <div class="flex gap-2.5">
+          <button onclick="closeGameOverModal()" class="btn-mono flex-1 py-2.5 rounded-lg text-xs font-medium">
+            Inspect Board
+          </button>
+          <button onclick="resetGame()" class="btn-mono flex-1 py-2.5 rounded-lg text-xs font-medium">
+            Play Again
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -515,23 +984,100 @@
       fullMoveNumber: 1,
       history: [],
       moveLog: [], // Algebraic notation strings
+      moveRecords: [], // Full move objects + before/after states for review
       capturedByWhite: [],
       capturedByBlack: [],
       lastMove: null,
+      clocks: { w: 600000, b: 600000 },
+      lastTickTime: null,
+      timeControlMinutes: 10,
       gameOver: false,
+      matchRecorded: false,
       resultText: '',
       resultSubtext: ''
     };
 
     let uiState = {
+      activeTab: 'play',   // 'play' | 'review' | 'profile'
       mode: 'ai',          // 'ai' | 'pvp'
       difficulty: 2,       // 1 = Easy, 2 = Medium, 3 = Hard
+      selectedAiModel: 'deepmono', // 'deepmono' | 'magnus_bot' | 'tal_tactics' | 'capablanca' | 'gemini_realtime'
+      companionActive: true,
+      voiceEnabled: true,
+      micListening: false,
       playerSide: 'w',     // 'w' | 'b' (when mode === 'ai')
+      timeControlMinutes: 10, // 10, 20, 30, 60, or 0 (unlimited)
+      timerInterval: null,
       flipped: false,
       selectedSquare: null,
       legalMovesForSelected: [],
       pendingPromotion: null,
-      aiThinking: false
+      aiThinking: false,
+      latestMatchId: null
+    };
+
+    // AI Models Catalog with distinct playstyles, heuristics & live voice personalities
+    const AI_MODELS = {
+      deepmono: {
+        id: 'deepmono',
+        name: 'DeepMono v4',
+        icon: '⚡',
+        style: 'Balanced / Deep Search',
+        badge: 'Classic Engine',
+        desc: 'Balanced positional play with deep tactical calculations and solid openings.',
+        voicePitch: 1.0,
+        voiceRate: 1.05,
+        personality: 'analytical',
+        evalWeights: { material: 1.0, positional: 1.0, aggression: 0.0, tactical: 1.0 }
+      },
+      tal_tactics: {
+        id: 'tal_tactics',
+        name: 'Tal-Bot (Attacker)',
+        icon: '🔥',
+        style: 'Aggressive / Gambits',
+        badge: 'Sacrificial',
+        desc: 'Hunts the opponent king recklessly, favors sharp sacrifices and open files.',
+        voicePitch: 1.25,
+        voiceRate: 1.15,
+        personality: 'fiery',
+        evalWeights: { material: 0.75, positional: 1.4, aggression: 2.2, tactical: 1.8 }
+      },
+      capablanca: {
+        id: 'capablanca',
+        name: 'CapaMono (Positional)',
+        icon: '🛡️',
+        style: 'Solid / Master Endgame',
+        badge: 'Endgame Wizard',
+        desc: 'Uncompromising harmony, pawn structure preservation, and endgame grinding.',
+        voicePitch: 0.9,
+        voiceRate: 0.95,
+        personality: 'calm',
+        evalWeights: { material: 1.25, positional: 1.6, aggression: -0.5, tactical: 0.9 }
+      },
+      magnus_bot: {
+        id: 'magnus_bot',
+        name: 'Magnus-AI',
+        icon: '👑',
+        style: 'Relentless Pressure',
+        badge: 'Grandmaster Level',
+        desc: 'Squeezes tiny advantages from harmless positions with deep positional precision.',
+        voicePitch: 1.0,
+        voiceRate: 1.1,
+        personality: 'confident',
+        evalWeights: { material: 1.1, positional: 1.8, aggression: 0.6, tactical: 1.4 }
+      },
+      gemini_realtime: {
+        id: 'gemini_realtime',
+        name: 'Gemini In-Person Pro',
+        icon: '✨',
+        style: 'Adaptive Live Companion',
+        badge: 'Real-Time Conversational',
+        desc: 'Converses live with you like a grandmaster seated right opposite across the table.',
+        voicePitch: 1.05,
+        voiceRate: 1.0,
+        personality: 'friendly',
+        evalWeights: { material: 1.0, positional: 1.3, aggression: 0.8, tactical: 1.2 }
+      }
     };
 
     // =========================================================================
@@ -897,9 +1443,12 @@
     // =========================================================================
     // 5. MINIMAX AI WITH ALPHA-BETA PRUNING
     // =========================================================================
-    function evaluateBoard(state) {
+    function evaluateBoard(state, modelConfig = null) {
       let score = 0;
       const board = state.board;
+      const weights = modelConfig?.evalWeights || { material: 1.0, positional: 1.0, aggression: 0.0 };
+
+      const oppKing = findKing(board, state.turn === 'w' ? 'b' : 'w');
 
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
@@ -907,10 +1456,17 @@
           if (!p) continue;
           const color = p[0];
           const type = p[1];
-          const baseVal = PIECE_VALUES[type];
+          const baseVal = PIECE_VALUES[type] * (weights.material || 1.0);
           const pstRow = color === 'w' ? r : (7 - r);
-          const posVal = PST[type][pstRow][c];
-          const total = baseVal + posVal;
+          const posVal = PST[type][pstRow][c] * (weights.positional || 1.0);
+          let total = baseVal + posVal;
+
+          // Aggressive king proximity bias for attacking models like Tal-Bot
+          if (weights.aggression && oppKing && type !== 'K' && type !== 'P') {
+            const dist = Math.hypot(r - oppKing.r, c - oppKing.c);
+            total += Math.max(0, 10 - dist) * 8 * weights.aggression;
+          }
+
           score += color === 'w' ? total : -total;
         }
       }
@@ -928,7 +1484,7 @@
       });
     }
 
-    function minimax(state, depth, alpha, beta, maximizingPlayer) {
+    function minimax(state, depth, alpha, beta, maximizingPlayer, modelConfig = null) {
       const legalMoves = generateLegalMoves(state, state.turn);
 
       if (legalMoves.length === 0) {
@@ -939,7 +1495,7 @@
       }
 
       if (depth === 0) {
-        return evaluateBoard(state);
+        return evaluateBoard(state, modelConfig);
       }
 
       const ordered = orderMoves(legalMoves);
@@ -948,7 +1504,7 @@
         let maxEval = -Infinity;
         for (const move of ordered) {
           const next = applyMoveToState(state, move);
-          const ev = minimax(next, depth - 1, alpha, beta, false);
+          const ev = minimax(next, depth - 1, alpha, beta, false, modelConfig);
           if (ev > maxEval) maxEval = ev;
           if (ev > alpha) alpha = ev;
           if (beta <= alpha) break;
@@ -958,7 +1514,7 @@
         let minEval = Infinity;
         for (const move of ordered) {
           const next = applyMoveToState(state, move);
-          const ev = minimax(next, depth - 1, alpha, beta, true);
+          const ev = minimax(next, depth - 1, alpha, beta, true, modelConfig);
           if (ev < minEval) minEval = ev;
           if (ev < beta) beta = ev;
           if (beta <= alpha) break;
@@ -967,13 +1523,16 @@
       }
     }
 
-    function chooseBestAiMove(state, difficulty) {
+    function chooseBestAiMove(state, difficulty, modelId = uiState.selectedAiModel) {
       const legalMoves = generateLegalMoves(state, state.turn);
       if (legalMoves.length === 0) return null;
       if (legalMoves.length === 1) return legalMoves[0];
 
-      // Easy mode occasionally adds slight randomness while still playing sensible moves
-      const depth = difficulty === 1 ? 1 : (difficulty === 2 ? 2 : 3);
+      const model = AI_MODELS[modelId] || AI_MODELS.deepmono;
+      // Depth tuning based on difficulty & model level
+      let depth = difficulty === 1 ? 1 : (difficulty === 2 ? 2 : 3);
+      if (model.id === 'magnus_bot' && difficulty >= 2) depth = Math.min(3, depth + 1);
+
       const isMaximizing = state.turn === 'w';
       const ordered = orderMoves(legalMoves);
 
@@ -982,11 +1541,13 @@
 
       for (const move of ordered) {
         const next = applyMoveToState(state, move);
-        let val = minimax(next, depth - 1, -Infinity, Infinity, !isMaximizing);
+        let val = minimax(next, depth - 1, -Infinity, Infinity, !isMaximizing, model);
 
-        // Add subtle noise on Easy so it feels approachable
+        // Add subtle style variations & approachability
         if (difficulty === 1) {
           val += (Math.random() - 0.5) * 90;
+        } else if (model.id === 'tal_tactics' && move.captured) {
+          val += (isMaximizing ? 45 : -45); // Tal loves sacrifices and captures
         }
 
         if (isMaximizing) {
@@ -1010,11 +1571,108 @@
     }
 
     // =========================================================================
-    // 6. GAME FLOW & INTERACTION LOGIC
+    // 6. GAME FLOW, TIMER CLOCKS & INTERACTION LOGIC
     // =========================================================================
+    function formatClockMs(ms) {
+      if (uiState.timeControlMinutes === 0) return '∞';
+      const clamped = Math.max(0, ms);
+      if (clamped > 0 && clamped < 10000) {
+        const tenths = Math.floor(clamped / 100);
+        const secs = Math.floor(tenths / 10);
+        const remTenth = tenths % 10;
+        return `0:${String(secs).padStart(2, '0')}.${remTenth}`;
+      }
+      const totalSeconds = Math.ceil(clamped / 1000);
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function stopGameTimer() {
+      if (uiState.timerInterval) {
+        clearInterval(uiState.timerInterval);
+        uiState.timerInterval = null;
+      }
+      gameState.lastTickTime = null;
+    }
+
+    function startGameTimer() {
+      stopGameTimer();
+      if (gameState.gameOver || gameState.timeControlMinutes === 0) return;
+      gameState.lastTickTime = Date.now();
+      uiState.timerInterval = setInterval(tickGameClock, 100);
+    }
+
+    function syncActiveClockElapsed() {
+      if (gameState.gameOver || gameState.timeControlMinutes === 0 || uiState.activeTab !== 'play') {
+        gameState.lastTickTime = Date.now();
+        return false;
+      }
+      const now = Date.now();
+      if (gameState.lastTickTime !== null) {
+        const elapsed = Math.max(0, now - gameState.lastTickTime);
+        const active = gameState.turn;
+        gameState.clocks[active] = Math.max(0, gameState.clocks[active] - elapsed);
+        gameState.lastTickTime = now;
+        if (gameState.clocks[active] <= 0) {
+          handleTimeOut(active);
+          return true;
+        }
+      } else {
+        gameState.lastTickTime = now;
+      }
+      return false;
+    }
+
+    function tickGameClock() {
+      if (gameState.gameOver || gameState.timeControlMinutes === 0) {
+        stopGameTimer();
+        return;
+      }
+      if (uiState.activeTab !== 'play') {
+        gameState.lastTickTime = Date.now();
+        return;
+      }
+      const timedOut = syncActiveClockElapsed();
+      updatePlayerClocksUI();
+      if (timedOut) {
+        renderAll();
+      }
+    }
+
+    function handleTimeOut(loserColor) {
+      if (gameState.gameOver) return;
+      stopGameTimer();
+      uiState.aiThinking = false;
+      const winnerColor = loserColor === 'w' ? 'b' : 'w';
+      const loserName = loserColor === 'w' ? 'White' : 'Black';
+      const winnerName = winnerColor === 'w' ? 'White' : 'Black';
+      finalizeMatch(
+        winnerColor,
+        'Time Out',
+        winnerColor === 'w' ? '♔' : '♚',
+        `Time Out — ${winnerName} Wins`,
+        `${loserName} ran out of time (${gameState.timeControlMinutes} min).`
+      );
+    }
+
+    function setTimeControl(minutes) {
+      uiState.timeControlMinutes = minutes;
+      [10, 20, 30, 60, 0].forEach(m => {
+        const btn = document.getElementById(`time${m}Btn`);
+        if (!btn) return;
+        btn.className = m === minutes
+          ? 'px-2 py-1.5 text-xs rounded-md transition btn-mono-active'
+          : 'px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white';
+      });
+      resetGame();
+    }
+
     function resetGame() {
+      stopGameTimer();
       closeGameOverModal();
       closePromotionModal();
+      const initialMs = uiState.timeControlMinutes * 60 * 1000;
       gameState = {
         board: createInitialBoard(),
         turn: 'w',
@@ -1024,10 +1682,15 @@
         fullMoveNumber: 1,
         history: [],
         moveLog: [],
+        moveRecords: [],
         capturedByWhite: [],
         capturedByBlack: [],
         lastMove: null,
+        clocks: { w: initialMs, b: initialMs },
+        lastTickTime: null,
+        timeControlMinutes: uiState.timeControlMinutes,
         gameOver: false,
+        matchRecorded: false,
         resultText: '',
         resultSubtext: ''
       };
@@ -1036,12 +1699,21 @@
       uiState.aiThinking = false;
       uiState.flipped = (uiState.mode === 'ai' && uiState.playerSide === 'b');
 
+      document.getElementById('postGameReviewBtn').classList.add('hidden');
       renderAll();
+      startGameTimer();
       triggerAiIfNeeded();
     }
 
     function executeMove(move) {
+      if (gameState.gameOver) return;
+      if (syncActiveClockElapsed()) {
+        renderAll();
+        return;
+      }
+
       const allLegal = generateLegalMoves(gameState, gameState.turn);
+      const stateBefore = cloneState(gameState);
       const next = applyMoveToState(gameState, move);
       const notation = formatAlgebraicNotation(gameState, move, allLegal, next);
 
@@ -1054,9 +1726,23 @@
         halfMoveClock: gameState.halfMoveClock,
         fullMoveNumber: gameState.fullMoveNumber,
         moveLog: [...gameState.moveLog],
+        moveRecordsLen: gameState.moveRecords.length,
         capturedByWhite: [...gameState.capturedByWhite],
         capturedByBlack: [...gameState.capturedByBlack],
         lastMove: gameState.lastMove ? { ...gameState.lastMove } : null
+      });
+
+      gameState.moveRecords.push({
+        ply: gameState.moveLog.length + 1,
+        color: gameState.turn,
+        notation,
+        move: {
+          ...move,
+          from: { ...move.from },
+          to: { ...move.to }
+        },
+        stateBefore,
+        stateAfter: cloneState(next)
       });
 
       if (move.captured) {
@@ -1082,9 +1768,97 @@
       evaluateGameEnd();
       renderAll();
 
+      // Trigger In-Person Companion live reaction after human move
+      if (uiState.mode === 'ai' && !gameState.gameOver) {
+        reactCompanionToMove(move, notation);
+      }
+
       if (!gameState.gameOver) {
         triggerAiIfNeeded();
       }
+    }
+
+    function reactCompanionToMove(move, notation) {
+      if (!uiState.companionActive) return;
+      const model = AI_MODELS[uiState.selectedAiModel] || AI_MODELS.deepmono;
+      const isPlayerTurn = (gameState.turn === uiState.playerSide); // Turn has flipped, so if true, AI just moved
+
+      if (!isPlayerTurn) {
+        // Human just played
+        let remark = '';
+        if (move.captured) {
+          remark = model.id === 'tal_tactics' 
+            ? `You took my piece with ${notation}! Blood on the board — now my turn to strike back!`
+            : `A bold capture with ${notation}. Let's see if that square is truly safe.`;
+        } else if (notation.includes('+')) {
+          remark = `Check! Nice tempo with ${notation}, but my king is finding shelter.`;
+        } else if (move.piece[1] === 'P') {
+          remark = `${notation}. Pushing pawns early, shaping the center.`;
+        } else {
+          const quickRemarks = [
+            `Ah, ${notation}. A classic development.`,
+            `${notation}! You're aiming right at my structure.`,
+            `Interesting choice with ${notation}. Let me find my best reply.`
+          ];
+          remark = quickRemarks[Math.floor(Math.random() * quickRemarks.length)];
+        }
+        addCompanionCommentary(remark, false);
+      } else {
+        // AI just completed its move
+        let remark = '';
+        if (notation.includes('#')) {
+          remark = `Checkmate! Outstanding game, it was an honor playing with you across the board.`;
+        } else if (notation.includes('+')) {
+          remark = `${notation}! Check — your king must answer.`;
+        } else if (move.captured) {
+          remark = model.id === 'tal_tactics'
+            ? `I took your piece with ${notation}! That line is mine!`
+            : `I've equalized the material with ${notation}. Your turn!`;
+        } else {
+          const aiRemarks = [
+            `I'll play ${notation}. Your move!`,
+            `My response is ${notation}. Show me your best line.`,
+            `Stepping forward with ${notation}. How will you handle that?`
+          ];
+          remark = aiRemarks[Math.floor(Math.random() * aiRemarks.length)];
+        }
+        addCompanionCommentary(remark, false);
+      }
+    }
+
+    function isInsufficientMaterial(board) {
+      const pieces = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = board[r][c];
+          if (p && p[1] !== 'K') {
+            pieces.push({ p, r, c });
+          }
+        }
+      }
+      if (pieces.length === 0) return true;
+      if (pieces.length === 1 && (pieces[0].p[1] === 'N' || pieces[0].p[1] === 'B')) return true;
+      if (pieces.length === 2 && pieces[0].p[1] === 'B' && pieces[1].p[1] === 'B' && pieces[0].p[0] !== pieces[1].p[0]) {
+        const sqColor0 = (pieces[0].r + pieces[0].c) % 2;
+        const sqColor1 = (pieces[1].r + pieces[1].c) % 2;
+        return sqColor0 === sqColor1;
+      }
+      return false;
+    }
+
+    function finalizeMatch(winnerColor, reason, icon, title, subtitle) {
+      stopGameTimer();
+      gameState.gameOver = true;
+      gameState.resultText = title;
+      gameState.resultSubtext = subtitle;
+
+      if (!gameState.matchRecorded) {
+        gameState.matchRecorded = true;
+        recordCompletedMatch(winnerColor, reason);
+      }
+
+      document.getElementById('postGameReviewBtn').classList.remove('hidden');
+      showGameOverModal(icon, title, subtitle);
     }
 
     function evaluateGameEnd() {
@@ -1092,23 +1866,59 @@
       const inCheck = isInCheck(gameState.board, gameState.turn);
 
       if (legal.length === 0) {
-        gameState.gameOver = true;
         if (inCheck) {
-          const winner = gameState.turn === 'w' ? 'Black' : 'White';
-          gameState.resultText = `Checkmate — ${winner} Wins`;
-          gameState.resultSubtext = `${winner} delivered checkmate in ${gameState.moveLog.length} ply.`;
-          showGameOverModal(winner === 'White' ? '♔' : '♚', gameState.resultText, gameState.resultSubtext);
+          const winnerColor = gameState.turn === 'w' ? 'b' : 'w';
+          const winner = winnerColor === 'w' ? 'White' : 'Black';
+          finalizeMatch(
+            winnerColor,
+            'Checkmate',
+            winnerColor === 'w' ? '♔' : '♚',
+            `Checkmate — ${winner} Wins`,
+            `${winner} delivered checkmate in ${gameState.moveLog.length} ply.`
+          );
         } else {
-          gameState.resultText = 'Draw by Stalemate';
-          gameState.resultSubtext = 'No legal moves available and the king is not in check.';
-          showGameOverModal('½', gameState.resultText, gameState.resultSubtext);
+          finalizeMatch(
+            null,
+            'Stalemate',
+            '½',
+            'Draw by Stalemate',
+            'No legal moves available and the king is not in check.'
+          );
         }
       } else if (gameState.halfMoveClock >= 100) {
-        gameState.gameOver = true;
-        gameState.resultText = 'Draw — 50-Move Rule';
-        gameState.resultSubtext = 'Fifty consecutive moves without pawn movement or capture.';
-        showGameOverModal('½', gameState.resultText, gameState.resultSubtext);
+        finalizeMatch(
+          null,
+          '50-Move Rule',
+          '½',
+          'Draw — 50-Move Rule',
+          'Fifty consecutive moves without pawn movement or capture.'
+        );
+      } else if (isInsufficientMaterial(gameState.board)) {
+        finalizeMatch(
+          null,
+          'Insufficient Material',
+          '½',
+          'Draw — Insufficient Material',
+          'Neither side has enough material to force checkmate.'
+        );
       }
+    }
+
+    function resignGame() {
+      if (gameState.gameOver || uiState.aiThinking || gameState.moveLog.length === 0) return;
+      const resigningColor = uiState.mode === 'ai' ? uiState.playerSide : gameState.turn;
+      const winnerColor = resigningColor === 'w' ? 'b' : 'w';
+      const loserName = resigningColor === 'w' ? 'White' : 'Black';
+      const winnerName = winnerColor === 'w' ? 'White' : 'Black';
+
+      finalizeMatch(
+        winnerColor,
+        'Resignation',
+        winnerColor === 'w' ? '♔' : '♚',
+        `Resignation — ${winnerName} Wins`,
+        `${loserName} resigned after ${gameState.moveLog.length} ply.`
+      );
+      renderAll();
     }
 
     function triggerAiIfNeeded() {
@@ -1117,10 +1927,14 @@
         uiState.aiThinking = true;
         updateStatusUI();
         setTimeout(() => {
+          if (gameState.gameOver) {
+            uiState.aiThinking = false;
+            return;
+          }
           try {
             const bestMove = chooseBestAiMove(gameState, uiState.difficulty);
             uiState.aiThinking = false;
-            if (bestMove) {
+            if (bestMove && !gameState.gameOver) {
               executeMove(bestMove);
             }
           } catch (err) {
@@ -1167,7 +1981,7 @@
     }
 
     function undoMove() {
-      if (uiState.aiThinking || gameState.history.length === 0) return;
+      if (uiState.aiThinking || gameState.gameOver || gameState.history.length === 0) return;
 
       // In AI mode, undo both AI's last move and player's previous move if possible
       let steps = 1;
@@ -1190,9 +2004,11 @@
         gameState.halfMoveClock = snapshot.halfMoveClock;
         gameState.fullMoveNumber = snapshot.fullMoveNumber;
         gameState.moveLog = snapshot.moveLog;
+        gameState.moveRecords = gameState.moveRecords.slice(0, snapshot.moveRecordsLen || 0);
         gameState.capturedByWhite = snapshot.capturedByWhite;
         gameState.capturedByBlack = snapshot.capturedByBlack;
         gameState.lastMove = snapshot.lastMove;
+        gameState.lastTickTime = Date.now();
         gameState.gameOver = false;
         uiState.selectedSquare = null;
         uiState.legalMovesForSelected = [];
@@ -1214,9 +2030,235 @@
         : 'px-3 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white';
 
       document.getElementById('difficultyGroup').style.display = mode === 'ai' ? 'inline-flex' : 'none';
+      document.getElementById('aiModelGroup').style.display = mode === 'ai' ? 'inline-flex' : 'none';
       document.getElementById('sideToggleBtn').style.display = mode === 'ai' ? 'flex' : 'none';
+      document.getElementById('inPersonCompanionToggleBtn').style.display = mode === 'ai' ? 'inline-flex' : 'none';
 
       resetGame();
+    }
+
+    function toggleAiModelDropdown() {
+      const menu = document.getElementById('aiModelDropdownMenu');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        renderAiModelDropdown();
+        menu.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+      }
+    }
+
+    function renderAiModelDropdown() {
+      const menu = document.getElementById('aiModelDropdownMenu');
+      if (!menu) return;
+      menu.innerHTML = Object.values(AI_MODELS).map(m => {
+        const isSelected = uiState.selectedAiModel === m.id;
+        return `
+          <div onclick="selectAiModel('${m.id}')" class="p-2 rounded-lg cursor-pointer transition flex items-start gap-2.5 ${isSelected ? 'bg-white text-black font-semibold' : 'hover:bg-neutral-800 text-neutral-200'}">
+            <span class="text-base">${m.icon}</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs truncate">${m.name}</span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded border ${isSelected ? 'border-black/30 bg-black/10 text-black' : 'border-neutral-700 bg-neutral-800 text-neutral-300'}">${m.badge}</span>
+              </div>
+              <p class="text-[10px] mt-0.5 leading-tight ${isSelected ? 'text-neutral-700' : 'text-neutral-400'}">${m.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectAiModel(modelId) {
+      if (!AI_MODELS[modelId]) return;
+      uiState.selectedAiModel = modelId;
+      const model = AI_MODELS[modelId];
+      document.getElementById('aiModelIcon').textContent = model.icon;
+      document.getElementById('aiModelName').textContent = model.name;
+      document.getElementById('aiModelDropdownMenu').classList.add('hidden');
+      updatePlayerHeaders();
+      updateCompanionHeader();
+      addCompanionCommentary(`Switched opponent to ${model.name}. ${model.desc}`);
+      resetGame();
+    }
+
+    // Close model dropdown when clicking outside
+    window.addEventListener('click', (e) => {
+      const group = document.getElementById('aiModelGroup');
+      const menu = document.getElementById('aiModelDropdownMenu');
+      if (group && menu && !group.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    function toggleInPersonCompanion() {
+      uiState.companionActive = !uiState.companionActive;
+      const card = document.getElementById('inPersonCompanionCard');
+      const dot = document.getElementById('inPersonLiveDot');
+      if (card) {
+        card.style.display = uiState.companionActive ? 'block' : 'none';
+      }
+      if (dot) {
+        dot.className = uiState.companionActive ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse' : 'w-2 h-2 rounded-full bg-neutral-600';
+      }
+    }
+
+    function toggleCompanionSpeech() {
+      uiState.voiceEnabled = !uiState.voiceEnabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      if (btn) {
+        btn.textContent = uiState.voiceEnabled ? '🔊 Voice: ON' : '🔇 Voice: OFF';
+        btn.className = uiState.voiceEnabled
+          ? 'px-2 py-1 rounded text-[10px] font-medium border border-neutral-700 text-neutral-300 hover:text-white'
+          : 'px-2 py-1 rounded text-[10px] font-medium border border-neutral-800 text-neutral-500 line-through';
+      }
+      if (!uiState.voiceEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakCompanionText(text) {
+      if (!uiState.voiceEnabled || !window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const model = AI_MODELS[uiState.selectedAiModel] || AI_MODELS.deepmono;
+        utterance.rate = model.voiceRate || 1.0;
+        utterance.pitch = model.voicePitch || 1.0;
+
+        // Visual waveform effect while speaking
+        const waveform = document.getElementById('companionWaveform');
+        utterance.onstart = () => { if (waveform) waveform.classList.remove('opacity-80', 'opacity-30'); };
+        utterance.onend = () => { if (waveform) waveform.classList.add('opacity-30'); };
+        utterance.onerror = () => { if (waveform) waveform.classList.add('opacity-30'); };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.warn('SpeechSynthesis error:', err);
+      }
+    }
+
+    function updateCompanionHeader() {
+      const model = AI_MODELS[uiState.selectedAiModel] || AI_MODELS.deepmono;
+      const avatarEl = document.getElementById('companionAvatar');
+      const titleEl = document.getElementById('companionTitle');
+      const subEl = document.getElementById('companionSubtitle');
+      if (avatarEl) avatarEl.textContent = model.icon;
+      if (titleEl) titleEl.textContent = `${model.name} (In-Person)`;
+      if (subEl) subEl.textContent = `Style: ${model.style}`;
+    }
+
+    function addCompanionCommentary(text, isUser = false) {
+      const stream = document.getElementById('companionChatStream');
+      if (!stream) return;
+      const bubble = document.createElement('div');
+      bubble.className = isUser ? 'companion-bubble-user p-2.5 ml-4' : 'companion-bubble-ai p-2.5 mr-3';
+      bubble.textContent = text;
+      stream.appendChild(bubble);
+      stream.scrollTop = stream.scrollHeight;
+
+      if (!isUser) {
+        speakCompanionText(text);
+      }
+    }
+
+    function handleUserCompanionMessage(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('companionUserInput');
+      if (!input) return;
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = '';
+
+      addCompanionCommentary(msg, true);
+
+      // Generate in-person real-time opponent response
+      setTimeout(() => {
+        generateCompanionResponse(msg);
+      }, 400);
+    }
+
+    function generateCompanionResponse(userMessage) {
+      const model = AI_MODELS[uiState.selectedAiModel] || AI_MODELS.deepmono;
+      const turnName = gameState.turn === 'w' ? 'White' : 'Black';
+      const userLower = userMessage.toLowerCase();
+      let reply = '';
+
+      if (userLower.includes('blunder') || userLower.includes('mistake') || userLower.includes('bad')) {
+        reply = `Every mistake is a lesson on the board. Stay focused, let's see how you respond!`;
+      } else if (userLower.includes('who is winning') || userLower.includes('evaluation') || userLower.includes('eval')) {
+        const whiteMat = gameState.capturedByWhite.reduce((s, p) => s + Math.floor(PIECE_VALUES[p[1]] / 100), 0);
+        const blackMat = gameState.capturedByBlack.reduce((s, p) => s + Math.floor(PIECE_VALUES[p[1]] / 100), 0);
+        const diff = whiteMat - blackMat;
+        const myAdv = (uiState.playerSide === 'w') ? -diff : diff;
+        if (Math.abs(diff) < 2) reply = `The position is razor-close and balanced. It comes down to precision now.`;
+        else if (myAdv > 0) reply = `I'm holding the edge right now, but tactical complications can change everything.`;
+        else reply = `You've got a solid advantage! I'm searching for active counterplay.`;
+      } else if (userLower.includes('draw') || userLower.includes('tie')) {
+        reply = `No peace treaties yet! Let's play this out across the table.`;
+      } else if (userLower.includes('hello') || userLower.includes('hi') || userLower.includes('hey')) {
+        reply = `Greetings! Good to be playing with you in person today. Your move, ${turnName}!`;
+      } else {
+        // Personality-tailored quips
+        if (model.id === 'tal_tactics') {
+          reply = `Interesting thought! But talk won't protect your king from the incoming storm.`;
+        } else if (model.id === 'magnus_bot') {
+          reply = `Solid banter. I'm calculating the endgames 10 moves ahead right now.`;
+        } else if (model.id === 'capablanca') {
+          reply = `Patience and harmony. The simplest move is usually the truth of chess.`;
+        } else {
+          reply = `Noted! I'm watching your moves closely right here at the board.`;
+        }
+      }
+
+      addCompanionCommentary(reply, false);
+    }
+
+    // Voice recognition via Web Speech API (mic input)
+    function toggleMicInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        addCompanionCommentary("Voice recognition isn't supported in this browser, but you can type right here!", false);
+        return;
+      }
+      const micBtn = document.getElementById('companionMicBtn');
+
+      if (uiState.micListening && window.__activeRecognition) {
+        window.__activeRecognition.stop();
+        uiState.micListening = false;
+        if (micBtn) micBtn.textContent = '🎙️';
+        return;
+      }
+
+      try {
+        const rec = new SpeechRecognition();
+        window.__activeRecognition = rec;
+        rec.continuous = false;
+        rec.interimResults = false;
+        rec.lang = 'en-US';
+
+        rec.onstart = () => {
+          uiState.micListening = true;
+          if (micBtn) micBtn.textContent = '🔴 Listening...';
+        };
+        rec.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          const input = document.getElementById('companionUserInput');
+          if (input) input.value = transcript;
+          handleUserCompanionMessage();
+        };
+        rec.onerror = () => {
+          uiState.micListening = false;
+          if (micBtn) micBtn.textContent = '🎙️';
+        };
+        rec.onend = () => {
+          uiState.micListening = false;
+          if (micBtn) micBtn.textContent = '🎙️';
+        };
+        rec.start();
+      } catch (err) {
+        console.warn('SpeechRecognition error:', err);
+      }
     }
 
     function setDifficulty(level) {
@@ -1370,6 +2412,7 @@
       const diffNames = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
       const topColor = uiState.flipped ? 'w' : 'b';
       const bottomColor = uiState.flipped ? 'b' : 'w';
+      const activeModel = AI_MODELS[uiState.selectedAiModel] || AI_MODELS.deepmono;
 
       const getLabel = (color) => {
         const colorName = color === 'w' ? 'White' : 'Black';
@@ -1378,7 +2421,7 @@
         }
         return color === uiState.playerSide
           ? `${colorName} (You)`
-          : `${colorName} (AI · ${diffNames[uiState.difficulty]})`;
+          : `${colorName} (${activeModel.name} · ${diffNames[uiState.difficulty]})`;
       };
 
       document.getElementById('topPlayerName').textContent = getLabel(topColor);
@@ -1424,6 +2467,40 @@
         (topColor === 'w' && diff > 0) ? `+${diff}` : (topColor === 'b' && diff < 0) ? `+${-diff}` : '';
       document.getElementById('bottomAdvantage').textContent =
         (bottomColor === 'w' && diff > 0) ? `+${diff}` : (bottomColor === 'b' && diff < 0) ? `+${-diff}` : '';
+
+      updatePlayerClocksUI();
+    }
+
+    function updatePlayerClocksUI() {
+      const topClockEl = document.getElementById('topClock');
+      const bottomClockEl = document.getElementById('bottomClock');
+      if (!topClockEl || !bottomClockEl) return;
+
+      const topColor = uiState.flipped ? 'w' : 'b';
+      const bottomColor = uiState.flipped ? 'b' : 'w';
+
+      const applyClockStyle = (el, color) => {
+        const ms = gameState.clocks[color];
+        const isTimed = gameState.timeControlMinutes > 0;
+        const isActive = !gameState.gameOver && gameState.turn === color && isTimed;
+        const isLow = isActive && ms > 0 && ms < 30000;
+        const isFlagged = isTimed && ms <= 0;
+
+        el.textContent = formatClockMs(ms);
+        let cls = 'clock-box border rounded-md px-2.5 py-1 text-sm sm:text-base font-bold min-w-[74px] text-center ';
+        if (isFlagged) {
+          cls += 'clock-flagged';
+        } else if (isActive) {
+          cls += 'clock-active';
+          if (isLow) cls += ' clock-low';
+        } else {
+          cls += 'clock-inactive';
+        }
+        el.className = cls;
+      };
+
+      applyClockStyle(topClockEl, topColor);
+      applyClockStyle(bottomClockEl, bottomColor);
     }
 
     function updateStatusUI() {
@@ -1436,6 +2513,8 @@
       if (gameState.gameOver) {
         statusEl.textContent = gameState.resultText;
         subEl.textContent = gameState.resultSubtext;
+        document.getElementById('undoBtn').disabled = true;
+        document.getElementById('resignBtn').disabled = true;
         return;
       }
 
@@ -1455,6 +2534,7 @@
       }
 
       document.getElementById('undoBtn').disabled = gameState.history.length === 0 || uiState.aiThinking;
+      document.getElementById('resignBtn').disabled = gameState.moveLog.length === 0 || uiState.aiThinking;
     }
 
     function renderMoveHistory() {
@@ -1496,8 +2576,1303 @@
       renderMoveHistory();
     }
 
+    // =========================================================================
+    // 9. PROFILE, DYNAMIC MATCH STATS & STREAK SYSTEM
+    // =========================================================================
+    const PROFILE_STORAGE_KEY = 'monochrome_chess_profile_v1';
+    const AVATAR_OPTIONS = ['♔', '♕', '♖', '♗', '♘', '♙'];
+
+    function createDefaultProfile() {
+      return {
+        name: 'Player',
+        avatar: '♔',
+        createdAt: new Date().toISOString(),
+        stats: {
+          played: 0,
+          won: 0,
+          lost: 0,
+          drawn: 0,
+          asWhite: { played: 0, won: 0, lost: 0, drawn: 0 },
+          asBlack: { played: 0, won: 0, lost: 0, drawn: 0 },
+          byMode: {
+            ai1: { played: 0, won: 0, lost: 0, drawn: 0 },
+            ai2: { played: 0, won: 0, lost: 0, drawn: 0 },
+            ai3: { played: 0, won: 0, lost: 0, drawn: 0 },
+            pvp: { played: 0, won: 0, lost: 0, drawn: 0 }
+          },
+          checkmatesDelivered: 0,
+          totalMovesPlayed: 0,
+          accuracySum: 0,
+          accuracyCount: 0,
+          bestAccuracy: null
+        },
+        streak: {
+          playStreak: 0,
+          bestPlayStreak: 0,
+          winStreak: 0,
+          bestWinStreak: 0,
+          dailyStreak: 0,
+          bestDailyStreak: 0,
+          lastPlayDate: null
+        },
+        recentMatches: []
+      };
+    }
+
+    let profileState = createDefaultProfile();
+    let profileEditOpen = false;
+    let profileConfirmReset = false;
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        if (!raw) {
+          profileState = createDefaultProfile();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        const def = createDefaultProfile();
+        profileState = {
+          ...def,
+          ...parsed,
+          stats: {
+            ...def.stats,
+            ...(parsed.stats || {}),
+            asWhite: { ...def.stats.asWhite, ...(parsed.stats?.asWhite || {}) },
+            asBlack: { ...def.stats.asBlack, ...(parsed.stats?.asBlack || {}) },
+            byMode: {
+              ai1: { ...def.stats.byMode.ai1, ...(parsed.stats?.byMode?.ai1 || {}) },
+              ai2: { ...def.stats.byMode.ai2, ...(parsed.stats?.byMode?.ai2 || {}) },
+              ai3: { ...def.stats.byMode.ai3, ...(parsed.stats?.byMode?.ai3 || {}) },
+              pvp: { ...def.stats.byMode.pvp, ...(parsed.stats?.byMode?.pvp || {}) }
+            }
+          },
+          streak: { ...def.streak, ...(parsed.streak || {}) },
+          recentMatches: Array.isArray(parsed.recentMatches) ? parsed.recentMatches : []
+        };
+      } catch (err) {
+        console.warn('Failed to load profile, resetting defaults:', err);
+        profileState = createDefaultProfile();
+      }
+    }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileState));
+      } catch (err) {
+        console.warn('Failed to save profile:', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getLocalDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getPlayerRankTitle(stats) {
+      if (stats.won >= 25) return 'Grandmaster';
+      if (stats.won >= 12) return 'Master Tactician';
+      if (stats.won >= 5) return 'Club Strategist';
+      if (stats.played >= 1) return 'Contender';
+      return 'Initiate';
+    }
+
+    function updateHeaderStreakUI(animate = false) {
+      const countEl = document.getElementById('headerStreakCount');
+      const iconEl = document.getElementById('headerStreakIcon');
+      const btnEl = document.getElementById('headerStreakBtn');
+      const s = profileState.streak.playStreak;
+
+      countEl.textContent = s;
+      if (s > 0) {
+        iconEl.classList.remove('text-neutral-400');
+        iconEl.classList.add('text-white');
+        btnEl.classList.add('border-neutral-500');
+      } else {
+        iconEl.classList.add('text-neutral-400');
+        iconEl.classList.remove('text-white');
+        btnEl.classList.remove('border-neutral-500');
+      }
+      btnEl.title = `Consecutive Plays Streak: ${s} (Best: ${profileState.streak.bestPlayStreak} · Win Streak: ${profileState.streak.winStreak})`;
+
+      if (animate) {
+        btnEl.classList.remove('streak-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('streak-pop');
+      }
+    }
+
+    function recordCompletedMatch(winnerColor, reason) {
+      const isAi = uiState.mode === 'ai';
+      const userColor = isAi ? uiState.playerSide : 'w';
+      let outcome = 'drawn';
+      if (winnerColor) {
+        outcome = winnerColor === userColor ? 'won' : 'lost';
+      }
+
+      const st = profileState.stats;
+      st.played += 1;
+      st[outcome] += 1;
+
+      const sideKey = userColor === 'w' ? 'asWhite' : 'asBlack';
+      st[sideKey].played += 1;
+      st[sideKey][outcome] += 1;
+
+      const modeKey = isAi ? `ai${uiState.difficulty}` : 'pvp';
+      st.byMode[modeKey].played += 1;
+      st.byMode[modeKey][outcome] += 1;
+
+      if (reason === 'Checkmate' && outcome === 'won') {
+        st.checkmatesDelivered += 1;
+      }
+      const userMoves = gameState.moveRecords.filter(m => m.color === userColor).length;
+      st.totalMovesPlayed += userMoves;
+
+      // Update Consecutive Plays Streak, Win Streak, and Daily Streak
+      const sk = profileState.streak;
+      sk.playStreak += 1;
+      if (sk.playStreak > sk.bestPlayStreak) sk.bestPlayStreak = sk.playStreak;
+
+      if (outcome === 'won') {
+        sk.winStreak += 1;
+        if (sk.winStreak > sk.bestWinStreak) sk.bestWinStreak = sk.winStreak;
+      } else {
+        sk.winStreak = 0;
+      }
+
+      const todayKey = getLocalDateKey();
+      if (!sk.lastPlayDate) {
+        sk.dailyStreak = 1;
+      } else if (sk.lastPlayDate !== todayKey) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yKey = getLocalDateKey(yesterday);
+        sk.dailyStreak = (sk.lastPlayDate === yKey) ? (sk.dailyStreak + 1) : 1;
+      }
+      sk.lastPlayDate = todayKey;
+      if (sk.dailyStreak > sk.bestDailyStreak) sk.bestDailyStreak = sk.dailyStreak;
+
+      const matchId = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const compactMoves = gameState.moveRecords.map(rec => ({
+        from: rec.move.from,
+        to: rec.move.to,
+        promotion: rec.move.promotion || null,
+        notation: rec.notation
+      }));
+
+      const matchEntry = {
+        id: matchId,
+        timestamp: new Date().toISOString(),
+        mode: uiState.mode,
+        difficulty: uiState.difficulty,
+        playerSide: userColor,
+        timeControlMinutes: gameState.timeControlMinutes,
+        outcome,
+        winnerColor,
+        reason,
+        resultText: gameState.resultText,
+        plyCount: compactMoves.length,
+        moves: compactMoves,
+        accuracy: null,
+        mistakesCount: null,
+        blundersCount: null
+      };
+
+      profileState.recentMatches.unshift(matchEntry);
+      if (profileState.recentMatches.length > 15) {
+        profileState.recentMatches = profileState.recentMatches.slice(0, 15);
+      }
+
+      uiState.latestMatchId = matchId;
+      document.getElementById('reviewReadyDot').classList.remove('hidden');
+
+      saveProfile();
+      updateHeaderStreakUI(true);
+      if (uiState.activeTab === 'profile') {
+        renderProfileView();
+      }
+    }
+
+    function toggleProfileEdit() {
+      profileEditOpen = !profileEditOpen;
+      renderProfileView();
+    }
+
+    function selectProfileAvatar(avatar) {
+      profileState.avatar = avatar;
+      saveProfile();
+      renderProfileView();
+    }
+
+    function saveProfileName(event) {
+      event.preventDefault();
+      const input = document.getElementById('profileNameInput');
+      if (input) {
+        const trimmed = input.value.trim().slice(0, 24);
+        if (trimmed) profileState.name = trimmed;
+      }
+      profileEditOpen = false;
+      saveProfile();
+      renderProfileView();
+    }
+
+    function handleResetProfileStats() {
+      if (!profileConfirmReset) {
+        profileConfirmReset = true;
+        renderProfileView();
+        setTimeout(() => {
+          if (profileConfirmReset) {
+            profileConfirmReset = false;
+            if (uiState.activeTab === 'profile') renderProfileView();
+          }
+        }, 4000);
+        return;
+      }
+      const keepName = profileState.name;
+      const keepAvatar = profileState.avatar;
+      profileState = createDefaultProfile();
+      profileState.name = keepName;
+      profileState.avatar = keepAvatar;
+      profileConfirmReset = false;
+      uiState.latestMatchId = null;
+      reviewState.match = null;
+      saveProfile();
+      updateHeaderStreakUI(false);
+      renderProfileView();
+    }
+
+    function renderProfileView() {
+      const container = document.getElementById('profileContent');
+      const st = profileState.stats;
+      const sk = profileState.streak;
+
+      const winPct = st.played ? ((st.won / st.played) * 100).toFixed(1) : '0.0';
+      const lossPct = st.played ? ((st.lost / st.played) * 100).toFixed(1) : '0.0';
+      const drawPct = st.played ? ((st.drawn / st.played) * 100).toFixed(1) : '0.0';
+      const avgAcc = st.accuracyCount ? (st.accuracySum / st.accuracyCount).toFixed(1) + '%' : '--';
+      const bestAcc = st.bestAccuracy !== null ? st.bestAccuracy.toFixed(1) + '%' : '--';
+      const joinedDate = new Date(profileState.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      const rankTitle = getPlayerRankTitle(st);
+
+      const barW = st.played ? (st.won / st.played) * 100 : 0;
+      const barD = st.played ? (st.drawn / st.played) * 100 : 0;
+      const barL = st.played ? (st.lost / st.played) * 100 : 0;
+
+      const renderBreakdownRow = (label, data) => {
+        const wr = data.played ? Math.round((data.won / data.played) * 100) + '%' : '--';
+        return `
+          <div class="flex items-center justify-between py-2.5 border-b border-neutral-800/70 last:border-b-0 text-xs">
+            <span class="text-neutral-300 font-medium">${label}</span>
+            <div class="flex items-center gap-3 mono-font">
+              <span class="text-neutral-400">${data.played}P</span>
+              <span class="text-white font-semibold">${data.won}W</span>
+              <span class="text-neutral-400">${data.drawn}D</span>
+              <span class="text-neutral-500">${data.lost}L</span>
+              <span class="w-10 text-right text-neutral-300">${wr}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      const matchesHtml = profileState.recentMatches.length === 0
+        ? `<div class="text-center py-10 text-xs text-neutral-500 italic">No completed matches yet. Finish a game to see match records and launch reviews here.</div>`
+        : profileState.recentMatches.map(m => {
+            const badgeText = m.outcome === 'won' ? 'WIN' : m.outcome === 'lost' ? 'LOSS' : 'DRAW';
+            const badgeCls = m.outcome === 'won'
+              ? 'bg-white text-black'
+              : m.outcome === 'drawn'
+                ? 'bg-neutral-700 text-white'
+                : 'bg-neutral-950 text-neutral-400 border border-neutral-700';
+            const modeLabel = m.mode === 'pvp'
+              ? '2 Players (White)'
+              : `vs AI (${['', 'Easy', 'Medium', 'Hard'][m.difficulty]} · ${m.playerSide === 'w' ? 'White' : 'Black'})`;
+            const tcLabel = m.timeControlMinutes ? `${m.timeControlMinutes}m` : 'No Limit';
+            const dateStr = new Date(m.timestamp).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const accBadge = m.accuracy !== null
+              ? `<span class="mono-font text-[11px] px-2 py-0.5 rounded bg-neutral-800 border border-neutral-700 text-neutral-200">${m.accuracy.toFixed(1)}% Acc</span>`
+              : '';
+            const mistakeBadge = m.blundersCount !== null
+              ? `<span class="mono-font text-[10px] text-neutral-400">${m.mistakesCount}M · ${m.blundersCount}B</span>`
+              : '';
+
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-neutral-950/80 border border-neutral-800 hover:border-neutral-700 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="px-2 py-1 rounded text-[10px] font-bold tracking-wider ${badgeCls}">${badgeText}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold text-white truncate">${escapeHtml(m.reason)} &middot; ${m.plyCount} ply &middot; ${tcLabel}</div>
+                    <div class="text-[11px] text-neutral-400 mt-0.5">${modeLabel} &middot; ${dateStr}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 ml-auto">
+                  ${mistakeBadge}
+                  ${accBadge}
+                  <button onclick="openMatchReviewById('${m.id}')" class="btn-mono px-3 py-1.5 rounded-lg text-xs font-medium">
+                    Review
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      container.innerHTML = `
+        <!-- Profile Header + Streak Hero -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between gap-5">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-white text-black flex items-center justify-center text-3xl font-bold shadow-md">
+                  ${profileState.avatar}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="text-xl font-bold text-white">${escapeHtml(profileState.name)}</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-neutral-800 border border-neutral-700 text-neutral-200">${rankTitle}</span>
+                  </div>
+                  <p class="text-xs text-neutral-400 mt-1">Member since ${joinedDate} &middot; ${st.totalMovesPlayed} moves played</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleProfileEdit()" class="btn-mono px-3 py-1.5 rounded-lg text-xs font-medium">
+                  ${profileEditOpen ? 'Cancel' : 'Edit Profile'}
+                </button>
+                <button onclick="handleResetProfileStats()" class="btn-mono px-3 py-1.5 rounded-lg text-xs font-medium ${profileConfirmReset ? '!border-white !text-white' : 'text-neutral-400'}">
+                  ${profileConfirmReset ? 'Confirm Reset?' : 'Reset Stats'}
+                </button>
+              </div>
+            </div>
+
+            ${profileEditOpen ? `
+              <form onsubmit="saveProfileName(event)" class="bg-neutral-950 border border-neutral-800 rounded-xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center gap-3">
+                  <label class="text-xs text-neutral-400" for="profileNameInput">Display Name</label>
+                  <input id="profileNameInput" type="text" maxlength="24" value="${escapeHtml(profileState.name)}" class="flex-1 min-w-[160px] bg-neutral-900 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-white" />
+                  <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition">Save</button>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs text-neutral-400 mr-1">Avatar:</span>
+                  ${AVATAR_OPTIONS.map(av => `
+                    <button type="button" onclick="selectProfileAvatar('${av}')" class="w-8 h-8 rounded-lg border text-base flex items-center justify-center transition ${profileState.avatar === av ? 'bg-white text-black border-white font-bold' : 'bg-neutral-900 text-white border-neutral-700 hover:border-neutral-500'}">${av}</button>
+                  `).join('')}
+                </div>
+              </form>
+            ` : ''}
+
+            <!-- Win / Draw / Loss Visual Bar -->
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-neutral-400 mb-2">
+                <span>Result Distribution</span>
+                <span class="mono-font">${winPct}% W &middot; ${drawPct}% D &middot; ${lossPct}% L</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-neutral-950 border border-neutral-800 overflow-hidden flex">
+                ${st.played === 0
+                  ? `<div class="w-full h-full bg-neutral-800/40"></div>`
+                  : `
+                    <div style="width: ${barW}%" class="h-full bg-white transition-all duration-300" title="Wins: ${st.won}"></div>
+                    <div style="width: ${barD}%" class="h-full bg-neutral-500 transition-all duration-300" title="Draws: ${st.drawn}"></div>
+                    <div style="width: ${barL}%" class="h-full bg-neutral-800 transition-all duration-300" title="Losses: ${st.lost}"></div>
+                  `
+                }
+              </div>
+              <div class="flex items-center gap-4 text-[11px] text-neutral-400 mt-2">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-white inline-block"></span>Won</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-neutral-500 inline-block"></span>Drawn</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-neutral-800 border border-neutral-700 inline-block"></span>Lost</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Streak Card -->
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-6 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Play Streak</span>
+              <span class="text-[11px] text-neutral-500 mono-font">Best: ${sk.bestPlayStreak}</span>
+            </div>
+            <div class="flex items-center gap-4 my-4">
+              <div class="w-14 h-14 rounded-2xl ${sk.playStreak > 0 ? 'bg-white text-black' : 'bg-neutral-950 text-neutral-500 border border-neutral-800'} flex items-center justify-center shadow">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.75 2.25c.41 3.06-1.17 5.2-2.93 7.03-.94.98-1.82 1.9-2.25 3.1-.35.97-.36 2.13.11 3.12-.77-.52-1.36-1.34-1.58-2.32-.99 1.25-1.6 2.86-1.6 4.57 0 3.73 3.14 6.75 7.25 6.75 4.24 0 7.75-3.27 7.75-7.5 0-3.26-1.84-5.73-3.68-7.82-.98-1.12-1.93-2.19-2.41-3.51-.22-.61-.42-1.91-.66-3.42z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="mono-font text-3xl font-bold text-white leading-none">${sk.playStreak}</div>
+                <div class="text-xs text-neutral-400 mt-1">Consecutive Plays</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-neutral-800 text-xs">
+              <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-2.5">
+                <div class="text-[10px] uppercase text-neutral-500">Win Streak</div>
+                <div class="mono-font text-base font-semibold text-white mt-0.5">${sk.winStreak} <span class="text-[10px] text-neutral-500 font-normal">(Best ${sk.bestWinStreak})</span></div>
+              </div>
+              <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-2.5">
+                <div class="text-[10px] uppercase text-neutral-500">Daily Streak</div>
+                <div class="mono-font text-base font-semibold text-white mt-0.5">${sk.dailyStreak}d <span class="text-[10px] text-neutral-500 font-normal">(Best ${sk.bestDailyStreak}d)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Dynamic Match Stat Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow">
+            <div class="text-[11px] uppercase tracking-wider text-neutral-400">Matches Played</div>
+            <div class="mono-font text-3xl font-bold text-white mt-1">${st.played}</div>
+            <div class="text-[11px] text-neutral-500 mt-1">${st.checkmatesDelivered} checkmates won</div>
+          </div>
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow">
+            <div class="text-[11px] uppercase tracking-wider text-neutral-400">Matches Won</div>
+            <div class="mono-font text-3xl font-bold text-white mt-1">${st.won}</div>
+            <div class="text-[11px] text-neutral-400 mt-1">${winPct}% win rate</div>
+          </div>
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow">
+            <div class="text-[11px] uppercase tracking-wider text-neutral-400">Matches Lost</div>
+            <div class="mono-font text-3xl font-bold text-white mt-1">${st.lost}</div>
+            <div class="text-[11px] text-neutral-500 mt-1">${lossPct}% loss rate</div>
+          </div>
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow">
+            <div class="text-[11px] uppercase tracking-wider text-neutral-400">Matches Drawn</div>
+            <div class="mono-font text-3xl font-bold text-white mt-1">${st.drawn}</div>
+            <div class="text-[11px] text-neutral-500 mt-1">${drawPct}% draw rate</div>
+          </div>
+        </div>
+
+        <!-- Breakdown + Recent Matches -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-5 shadow-lg space-y-4">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">Performance Breakdown</h3>
+              ${renderBreakdownRow('As White', st.asWhite)}
+              ${renderBreakdownRow('As Black', st.asBlack)}
+              ${renderBreakdownRow('vs AI · Easy', st.byMode.ai1)}
+              ${renderBreakdownRow('vs AI · Medium', st.byMode.ai2)}
+              ${renderBreakdownRow('vs AI · Hard', st.byMode.ai3)}
+              ${renderBreakdownRow('2 Players (White)', st.byMode.pvp)}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-neutral-800">
+              <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
+                <div class="text-[10px] uppercase text-neutral-500">Avg Accuracy</div>
+                <div class="mono-font text-lg font-bold text-white mt-0.5">${avgAcc}</div>
+              </div>
+              <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
+                <div class="text-[10px] uppercase text-neutral-500">Best Accuracy</div>
+                <div class="mono-font text-lg font-bold text-white mt-0.5">${bestAcc}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 bg-neutral-900/90 border border-neutral-800 rounded-2xl p-5 shadow-lg flex flex-col">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-neutral-800">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-300">Recent Matches</h3>
+              <span class="mono-font text-[11px] text-neutral-500">${profileState.recentMatches.length} saved</span>
+            </div>
+            <div class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scroll pr-1">
+              ${matchesHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. CHESS.COM-STYLE GAME REVIEW ENGINE & UI
+    // =========================================================================
+    const OPENING_BOOK_SAN = new Set([
+      'e4', 'e5', 'd4', 'd5', 'c4', 'c5', 'Nf3', 'Nc6', 'Nc3', 'Nf6',
+      'Bc4', 'Bb5', 'Bc5', 'Be7', 'e6', 'c6', 'g3', 'Bg7', 'd3', 'd6',
+      'Be2', 'O-O', 'Bf4', 'Bg5', 'a6', 'Nbd7', 'Be3'
+    ]);
+
+    const GRADE_META = {
+      brilliant: { label: 'Brilliant', glyph: '!!', cls: 'grade-brilliant', order: 1 },
+      great:     { label: 'Great',     glyph: '!',  cls: 'grade-great',     order: 2 },
+      best:      { label: 'Best',      glyph: '★',  cls: 'grade-best',      order: 3 },
+      excellent: { label: 'Excellent', glyph: '✓✓', cls: 'grade-excellent', order: 4 },
+      good:      { label: 'Good',      glyph: '✓',  cls: 'grade-good',      order: 5 },
+      book:      { label: 'Book',      glyph: 'B',  cls: 'grade-book',      order: 6 },
+      inaccuracy:{ label: 'Inaccuracy',glyph: '?!', cls: 'grade-inaccuracy',order: 7 },
+      mistake:   { label: 'Mistake',   glyph: '?',  cls: 'grade-mistake',   order: 8 },
+      blunder:   { label: 'Blunder',   glyph: '??', cls: 'grade-blunder',   order: 9 }
+    };
+
+    const PIECE_NAMES = { P: 'Pawn', N: 'Knight', B: 'Bishop', R: 'Rook', Q: 'Queen', K: 'King' };
+
+    let reviewState = {
+      match: null,
+      records: [],       // reconstructed { ply, color, notation, move, stateBefore, stateAfter }
+      analyzed: [],      // per-ply analysis objects
+      currentPly: 0,     // 0 = start, 1..N = after ply i
+      flipped: false,
+      filter: 'all',     // 'all' | 'mistakes'
+      showBestArrow: true,
+      analyzing: false,
+      runId: 0,
+      whiteAccuracy: null,
+      blackAccuracy: null,
+      counts: { w: {}, b: {} }
+    };
+
+    function switchTab(tab) {
+      if (uiState.activeTab === 'play' && tab !== 'play') {
+        syncActiveClockElapsed();
+      }
+      uiState.activeTab = tab;
+      if (tab === 'play' && !gameState.gameOver && gameState.timeControlMinutes > 0) {
+        gameState.lastTickTime = Date.now();
+      }
+      document.getElementById('playView').classList.toggle('hidden', tab !== 'play');
+      document.getElementById('reviewView').classList.toggle('hidden', tab !== 'review');
+      document.getElementById('profileView').classList.toggle('hidden', tab !== 'profile');
+      document.getElementById('playHeaderControls').classList.toggle('hidden', tab !== 'play');
+
+      const tabs = { play: 'tabPlayBtn', review: 'tabReviewBtn', profile: 'tabProfileBtn' };
+      Object.entries(tabs).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        el.className = k === tab
+          ? 'nav-tab nav-tab-active px-3 py-1.5 text-xs rounded-md flex items-center gap-1.5'
+          : 'nav-tab px-3 py-1.5 text-xs rounded-md flex items-center gap-1.5';
+      });
+
+      if (tab === 'profile') {
+        renderProfileView();
+      } else if (tab === 'review') {
+        document.getElementById('reviewReadyDot').classList.add('hidden');
+        renderReviewView();
+      }
+    }
+
+    function openLatestReview() {
+      closeGameOverModal();
+      if (uiState.latestMatchId) {
+        openMatchReviewById(uiState.latestMatchId);
+        return;
+      }
+      if (profileState.recentMatches.length > 0) {
+        openMatchReviewById(profileState.recentMatches[0].id);
+        return;
+      }
+      switchTab('review');
+    }
+
+    function openMatchReviewById(matchId) {
+      const match = profileState.recentMatches.find(m => m.id === matchId);
+      if (!match) return;
+      switchTab('review');
+      startMatchReview(match);
+    }
+
+    function reconstructMoveRecords(compactMoves) {
+      let state = {
+        board: createInitialBoard(),
+        turn: 'w',
+        castling: { wK: true, wQ: true, bK: true, bQ: true },
+        enPassant: null,
+        halfMoveClock: 0,
+        fullMoveNumber: 1
+      };
+      const records = [];
+      for (let i = 0; i < compactMoves.length; i++) {
+        const cm = compactMoves[i];
+        const legal = generateLegalMoves(state, state.turn);
+        const matched = legal.find(m =>
+          m.from.r === cm.from.r &&
+          m.from.c === cm.from.c &&
+          m.to.r === cm.to.r &&
+          m.to.c === cm.to.c &&
+          (m.promotion || null) === (cm.promotion || null)
+        );
+        if (!matched) break;
+        const stateBefore = cloneState(state);
+        const stateAfter = applyMoveToState(state, matched);
+        const notation = cm.notation || formatAlgebraicNotation(state, matched, legal, stateAfter);
+        records.push({
+          ply: i + 1,
+          color: state.turn,
+          notation,
+          move: matched,
+          stateBefore,
+          stateAfter
+        });
+        state = stateAfter;
+      }
+      return records;
+    }
+
+    // Capture-only quiescence search so Review catches hanging pieces & recaptures
+    function quiesceReview(state, alpha, beta, maximizingPlayer, qDepth) {
+      const standPat = evaluateBoard(state);
+      if (qDepth <= 0) return standPat;
+
+      if (maximizingPlayer) {
+        if (standPat >= beta) return beta;
+        if (standPat > alpha) alpha = standPat;
+        const captures = orderMoves(generateLegalMoves(state, state.turn).filter(m => m.captured || m.promotion));
+        for (const move of captures) {
+          const next = applyMoveToState(state, move);
+          const score = quiesceReview(next, alpha, beta, false, qDepth - 1);
+          if (score >= beta) return beta;
+          if (score > alpha) alpha = score;
+        }
+        return alpha;
+      } else {
+        if (standPat <= alpha) return alpha;
+        if (standPat < beta) beta = standPat;
+        const captures = orderMoves(generateLegalMoves(state, state.turn).filter(m => m.captured || m.promotion));
+        for (const move of captures) {
+          const next = applyMoveToState(state, move);
+          const score = quiesceReview(next, alpha, beta, true, qDepth - 1);
+          if (score <= alpha) return alpha;
+          if (score < beta) beta = score;
+        }
+        return beta;
+      }
+    }
+
+    function reviewMinimax(state, depth, alpha, beta, maximizingPlayer) {
+      const legalMoves = generateLegalMoves(state, state.turn);
+      if (legalMoves.length === 0) {
+        if (isInCheck(state.board, state.turn)) {
+          return maximizingPlayer ? (-100000 - depth) : (100000 + depth);
+        }
+        return 0;
+      }
+      if (depth <= 0) {
+        return quiesceReview(state, alpha, beta, maximizingPlayer, 2);
+      }
+
+      const ordered = orderMoves(legalMoves);
+      if (maximizingPlayer) {
+        let maxEval = -Infinity;
+        for (const move of ordered) {
+          const next = applyMoveToState(state, move);
+          const ev = reviewMinimax(next, depth - 1, alpha, beta, false);
+          if (ev > maxEval) maxEval = ev;
+          if (ev > alpha) alpha = ev;
+          if (beta <= alpha) break;
+        }
+        return maxEval;
+      } else {
+        let minEval = Infinity;
+        for (const move of ordered) {
+          const next = applyMoveToState(state, move);
+          const ev = reviewMinimax(next, depth - 1, alpha, beta, true);
+          if (ev < minEval) minEval = ev;
+          if (ev < beta) beta = ev;
+          if (beta <= alpha) break;
+        }
+        return minEval;
+      }
+    }
+
+    function cpToWinPct(cp) {
+      if (cp >= 90000) return 100;
+      if (cp <= -90000) return 0;
+      return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
+    }
+
+    function formatCpEval(cpWhite) {
+      if (Math.abs(cpWhite) >= 90000) {
+        const plies = Math.max(1, Math.round((100005 - Math.abs(cpWhite))));
+        return (cpWhite > 0 ? '+M' : '-M') + Math.ceil(plies / 2);
+      }
+      const pawns = cpWhite / 100;
+      return (pawns > 0 ? '+' : '') + pawns.toFixed(1);
+    }
+
+    function movesMatch(a, b) {
+      return a && b &&
+        a.from.r === b.from.r && a.from.c === b.from.c &&
+        a.to.r === b.to.r && a.to.c === b.to.c &&
+        (a.promotion || null) === (b.promotion || null);
+    }
+
+    function countPiecesOnBoard(board) {
+      let count = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c]) count++;
+        }
+      }
+      return count;
+    }
+
+    function classifyAndExplainMove(rec, evaluatedMoves) {
+      const color = rec.color;
+      const isWhite = color === 'w';
+      const sorted = [...evaluatedMoves].sort((a, b) =>
+        isWhite ? (b.scoreWhite - a.scoreWhite) : (a.scoreWhite - b.scoreWhite)
+      );
+
+      const bestEntry = sorted[0];
+      const secondEntry = sorted[1] || null;
+      const playedEntry = sorted.find(e => movesMatch(e.move, rec.move)) || bestEntry;
+
+      const bestCpForMover = isWhite ? bestEntry.scoreWhite : -bestEntry.scoreWhite;
+      const playedCpForMover = isWhite ? playedEntry.scoreWhite : -playedEntry.scoreWhite;
+      const secondCpForMover = secondEntry ? (isWhite ? secondEntry.scoreWhite : -secondEntry.scoreWhite) : playedCpForMover;
+
+      const winBefore = cpToWinPct(bestCpForMover);
+      const winAfter = cpToWinPct(playedCpForMover);
+      const secondWin = cpToWinPct(secondCpForMover);
+
+      const winLoss = Math.max(0, winBefore - winAfter);
+      const cpLoss = Math.max(0, bestCpForMover - playedCpForMover);
+
+      const opp = isWhite ? 'b' : 'w';
+      const movedType = rec.move.piece[1];
+      const movedVal = PIECE_VALUES[movedType];
+      const capturedVal = rec.move.captured ? PIECE_VALUES[rec.move.captured[1]] : 0;
+      const landsAttacked = isSquareAttacked(rec.stateAfter.board, rec.move.to.r, rec.move.to.c, opp);
+      const isSacrifice = movedType !== 'P' && movedType !== 'K' && landsAttacked && movedVal > capturedVal + 50;
+
+      const isBook = rec.ply <= 6 && winLoss <= 2.5 && OPENING_BOOK_SAN.has(rec.notation);
+      const missedMate = bestCpForMover >= 90000 && playedCpForMover < 90000;
+      const allowedMate = playedCpForMover <= -90000 && bestCpForMover > -90000;
+
+      let grade = 'good';
+      if (isBook) {
+        grade = 'book';
+      } else if (missedMate || allowedMate || winLoss > 22) {
+        grade = 'blunder';
+      } else if (winLoss > 12) {
+        grade = 'mistake';
+      } else if (winLoss > 6) {
+        grade = 'inaccuracy';
+      } else if (isSacrifice && winLoss <= 1.8 && winAfter >= 46) {
+        grade = 'brilliant';
+      } else if (secondEntry && winLoss <= 1.5 && (winBefore - secondWin) >= 10) {
+        grade = 'great';
+      } else if (movesMatch(rec.move, bestEntry.move) || winLoss <= 0.6) {
+        grade = 'best';
+      } else if (winLoss <= 2.5) {
+        grade = 'excellent';
+      } else {
+        grade = 'good';
+      }
+
+      const moveAcc = grade === 'book'
+        ? 100
+        : Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * winLoss) - 3.1669));
+
+      const evalBeforeStr = formatCpEval(bestEntry.scoreWhite);
+      const evalAfterStr = formatCpEval(playedEntry.scoreWhite);
+      const bestSan = bestEntry.notation;
+
+      let explanation = '';
+      if (grade === 'book') {
+        explanation = `${rec.notation} is a standard opening book move that develops cleanly.`;
+      } else if (grade === 'brilliant') {
+        explanation = `${rec.notation} is a Brilliant sacrifice! Offering material keeps strong pressure (${evalAfterStr}).`;
+      } else if (grade === 'great') {
+        explanation = `${rec.notation} is a Great move — it was the only strong reply to hold or press the position (${evalAfterStr}).`;
+      } else if (grade === 'best') {
+        explanation = `${rec.notation} is the engine's top choice in this position (${evalAfterStr}).`;
+      } else if (grade === 'excellent') {
+        explanation = `${rec.notation} is an Excellent move, nearly matching the top line ${bestSan} (${evalAfterStr}).`;
+      } else if (grade === 'good') {
+        explanation = `${rec.notation} is a solid Good move. ${bestSan !== rec.notation ? `${bestSan} was slightly more accurate.` : ''}`;
+      } else {
+        // Inaccuracy / Mistake / Blunder explanation
+        const reasons = [];
+        if (allowedMate) {
+          reasons.push('This move walks into a forced checkmate.');
+        } else if (missedMate) {
+          reasons.push(`This missed a forced checkmate with ${bestSan}.`);
+        } else if (landsAttacked && movedType !== 'P' && movedVal > capturedVal + 100) {
+          reasons.push(`Your ${PIECE_NAMES[movedType].toLowerCase()} lands on an attacked square and risks material loss.`);
+        } else if (bestEntry.move.captured && (!rec.move.captured || PIECE_VALUES[bestEntry.move.captured[1]] > capturedVal)) {
+          reasons.push(`This missed capturing an opponent ${PIECE_NAMES[bestEntry.move.captured[1]].toLowerCase()} with ${bestSan}.`);
+        } else if (bestEntry.notation.includes('+') && !rec.notation.includes('+')) {
+          reasons.push(`This missed an important tactical check (${bestSan}).`);
+        } else {
+          reasons.push(`Evaluation shifted from ${evalBeforeStr} to ${evalAfterStr}, giving the opponent counterplay.`);
+        }
+
+        const labelWord = GRADE_META[grade].label;
+        explanation = `${labelWord}: ${reasons.join(' ')} Better was ${bestSan}.`;
+      }
+
+      return {
+        ply: rec.ply,
+        color,
+        notation: rec.notation,
+        move: rec.move,
+        bestMove: bestEntry.move,
+        bestNotation: bestSan,
+        evalBeforeWhite: bestEntry.scoreWhite,
+        evalAfterWhite: playedEntry.scoreWhite,
+        winLoss,
+        cpLoss,
+        moveAcc,
+        grade,
+        explanation
+      };
+    }
+
+    function startMatchReview(match) {
+      const runId = ++reviewState.runId;
+      const records = reconstructMoveRecords(match.moves);
+      reviewState.match = match;
+      reviewState.records = records;
+      reviewState.analyzed = [];
+      reviewState.currentPly = records.length;
+      reviewState.flipped = match.mode === 'ai' && match.playerSide === 'b';
+      reviewState.showBestArrow = true;
+      reviewState.analyzing = records.length > 0;
+      reviewState.whiteAccuracy = null;
+      reviewState.blackAccuracy = null;
+      reviewState.counts = { w: {}, b: {} };
+      Object.keys(GRADE_META).forEach(g => {
+        reviewState.counts.w[g] = 0;
+        reviewState.counts.b[g] = 0;
+      });
+
+      renderReviewView();
+
+      if (records.length === 0) return;
+
+      let idx = 0;
+      function analyzeNextPly() {
+        if (runId !== reviewState.runId) return;
+
+        if (idx >= records.length) {
+          reviewState.analyzing = false;
+          finalizeReviewSummary();
+          renderReviewView();
+          return;
+        }
+
+        const rec = records[idx];
+        const state = rec.stateBefore;
+        const legal = generateLegalMoves(state, state.turn);
+        const pieceCount = countPiecesOnBoard(state.board);
+        const depth = pieceCount <= 12 ? 2 : 1; // +2 quiescence makes depth 1/2 fast & tactically sharp
+        const isMaximizing = state.turn === 'w';
+
+        const evaluatedMoves = legal.map(move => {
+          const next = applyMoveToState(state, move);
+          const notation = formatAlgebraicNotation(state, move, legal, next);
+          const scoreWhite = reviewMinimax(next, depth, -Infinity, Infinity, !isMaximizing);
+          return { move, notation, scoreWhite };
+        });
+
+        const item = classifyAndExplainMove(rec, evaluatedMoves);
+        reviewState.analyzed.push(item);
+        reviewState.counts[item.color][item.grade] = (reviewState.counts[item.color][item.grade] || 0) + 1;
+
+        idx += 1;
+        updateReviewProgressUI(idx, records.length);
+
+        setTimeout(analyzeNextPly, 6);
+      }
+
+      setTimeout(analyzeNextPly, 20);
+    }
+
+    function updateReviewProgressUI(done, total) {
+      const box = document.getElementById('reviewProgressBox');
+      const pctEl = document.getElementById('reviewProgressPct');
+      const barEl = document.getElementById('reviewProgressBar');
+      if (!box) return;
+      if (done < total) {
+        box.classList.remove('hidden');
+        const pct = Math.round((done / total) * 100);
+        pctEl.textContent = `${pct}% (${done}/${total})`;
+        barEl.style.width = `${pct}%`;
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function finalizeReviewSummary() {
+      const wMoves = reviewState.analyzed.filter(a => a.color === 'w');
+      const bMoves = reviewState.analyzed.filter(a => a.color === 'b');
+      const avg = arr => arr.length ? (arr.reduce((s, x) => s + x.moveAcc, 0) / arr.length) : 100;
+
+      reviewState.whiteAccuracy = avg(wMoves);
+      reviewState.blackAccuracy = avg(bMoves);
+
+      // Persist accuracy + mistake/blunder summary back into match & profile stats once
+      const m = reviewState.match;
+      if (m) {
+        const userColor = m.playerSide || 'w';
+        const userAcc = userColor === 'w' ? reviewState.whiteAccuracy : reviewState.blackAccuracy;
+        const userMoves = reviewState.analyzed.filter(a => a.color === userColor);
+        const mistakes = userMoves.filter(a => a.grade === 'mistake' || a.grade === 'inaccuracy').length;
+        const blunders = userMoves.filter(a => a.grade === 'blunder').length;
+
+        const stored = profileState.recentMatches.find(rm => rm.id === m.id);
+        if (stored && stored.accuracy === null) {
+          stored.accuracy = userAcc;
+          stored.mistakesCount = mistakes;
+          stored.blundersCount = blunders;
+          profileState.stats.accuracySum += userAcc;
+          profileState.stats.accuracyCount += 1;
+          if (profileState.stats.bestAccuracy === null || userAcc > profileState.stats.bestAccuracy) {
+            profileState.stats.bestAccuracy = userAcc;
+          }
+          saveProfile();
+        }
+      }
+    }
+
+    function reviewStepTo(ply) {
+      const maxPly = reviewState.records.length;
+      reviewState.currentPly = Math.max(0, Math.min(maxPly, ply));
+      renderReviewView();
+    }
+
+    function reviewStepBy(delta) {
+      reviewStepTo(reviewState.currentPly + delta);
+    }
+
+    function reviewStepToEnd() {
+      reviewStepTo(reviewState.records.length);
+    }
+
+    function flipReviewBoard() {
+      reviewState.flipped = !reviewState.flipped;
+      renderReviewView();
+    }
+
+    function toggleBestMoveArrow() {
+      reviewState.showBestArrow = !reviewState.showBestArrow;
+      renderReviewView();
+    }
+
+    function setReviewFilter(filter) {
+      reviewState.filter = filter;
+      document.getElementById('revFilterAllBtn').className = filter === 'all'
+        ? 'px-2 py-1 rounded btn-mono-active'
+        : 'px-2 py-1 rounded text-neutral-400 hover:text-white';
+      document.getElementById('revFilterMistakesBtn').className = filter === 'mistakes'
+        ? 'px-2 py-1 rounded btn-mono-active'
+        : 'px-2 py-1 rounded text-neutral-400 hover:text-white';
+      renderReviewMoveList();
+    }
+
+    function jumpToNextMistake() {
+      if (reviewState.analyzed.length === 0) return;
+      const badGrades = new Set(['inaccuracy', 'mistake', 'blunder']);
+      const badPlies = reviewState.analyzed.filter(a => badGrades.has(a.grade)).map(a => a.ply);
+      if (badPlies.length === 0) return;
+      const next = badPlies.find(p => p > reviewState.currentPly);
+      reviewStepTo(next !== undefined ? next : badPlies[0]);
+    }
+
+    function renderReviewBoard() {
+      const boardEl = document.getElementById('reviewBoard');
+      const arrowSvg = document.getElementById('reviewArrowSvg');
+      boardEl.innerHTML = '';
+      arrowSvg.innerHTML = '';
+
+      const ply = reviewState.currentPly;
+      const rec = ply > 0 ? reviewState.records[ply - 1] : null;
+      const analysis = ply > 0 ? reviewState.analyzed[ply - 1] : null;
+
+      const board = rec ? rec.stateAfter.board : createInitialBoard();
+      const files = ['a','b','c','d','e','f','g','h'];
+      const ranks = ['8','7','6','5','4','3','2','1'];
+
+      const wKing = isInCheck(board, 'w') ? findKing(board, 'w') : null;
+      const bKing = isInCheck(board, 'b') ? findKing(board, 'b') : null;
+
+      for (let displayR = 0; displayR < 8; displayR++) {
+        for (let displayC = 0; displayC < 8; displayC++) {
+          const r = reviewState.flipped ? (7 - displayR) : displayR;
+          const c = reviewState.flipped ? (7 - displayC) : displayC;
+
+          const sq = document.createElement('div');
+          const isLight = (r + c) % 2 === 0;
+          sq.className = `square ${isLight ? 'light' : 'dark'}`;
+
+          if (rec && ((rec.move.from.r === r && rec.move.from.c === c) || (rec.move.to.r === r && rec.move.to.c === c))) {
+            sq.classList.add('last-move');
+          }
+          if ((wKing && wKing.r === r && wKing.c === c) || (bKing && bKing.r === r && bKing.c === c)) {
+            sq.classList.add('in-check');
+          }
+
+          if (displayC === 0) {
+            const rankSpan = document.createElement('span');
+            rankSpan.className = 'coord-rank';
+            rankSpan.textContent = ranks[r];
+            sq.appendChild(rankSpan);
+          }
+          if (displayR === 7) {
+            const fileSpan = document.createElement('span');
+            fileSpan.className = 'coord-file';
+            fileSpan.textContent = files[c];
+            sq.appendChild(fileSpan);
+          }
+
+          const piece = board[r][c];
+          if (piece) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'piece-wrapper';
+            wrapper.innerHTML = PIECE_SVGS[piece];
+            sq.appendChild(wrapper);
+          }
+
+          if (analysis && rec.move.to.r === r && rec.move.to.c === c) {
+            const meta = GRADE_META[analysis.grade];
+            const badge = document.createElement('span');
+            badge.className = `sq-grade-badge ${meta.cls}`;
+            badge.textContent = meta.glyph;
+            sq.appendChild(badge);
+          }
+
+          boardEl.appendChild(sq);
+        }
+      }
+
+      // Draw Best Move Arrow when move wasn't Best/Book/Brilliant/Great
+      if (analysis && reviewState.showBestArrow &&
+          ['inaccuracy', 'mistake', 'blunder', 'good', 'excellent'].includes(analysis.grade) &&
+          !movesMatch(analysis.move, analysis.bestMove)) {
+        const toCoord = (sq) => {
+          const dispC = reviewState.flipped ? (7 - sq.c) : sq.c;
+          const dispR = reviewState.flipped ? (7 - sq.r) : sq.r;
+          return { x: dispC * 100 + 50, y: dispR * 100 + 50 };
+        };
+        const p1 = toCoord(analysis.bestMove.from);
+        const p2 = toCoord(analysis.bestMove.to);
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const endX = p2.x - (dx / len) * 20;
+        const endY = p2.y - (dy / len) * 20;
+
+        arrowSvg.innerHTML = `
+          <defs>
+            <marker id="bestArrowHead" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="rgba(255,255,255,0.92)" />
+            </marker>
+          </defs>
+          <line x1="${p1.x}" y1="${p1.y}" x2="${endX}" y2="${endY}"
+            stroke="rgba(0,0,0,0.65)" stroke-width="18" stroke-linecap="round" />
+          <line x1="${p1.x}" y1="${p1.y}" x2="${endX}" y2="${endY}"
+            stroke="rgba(255,255,255,0.92)" stroke-width="11" stroke-linecap="round"
+            marker-end="url(#bestArrowHead)" />
+        `;
+      }
+    }
+
+    function renderReviewEvalBarAndGraph() {
+      const ply = reviewState.currentPly;
+      const analysis = ply > 0 ? reviewState.analyzed[ply - 1] : null;
+      const cpWhite = analysis ? analysis.evalAfterWhite : 0;
+      const whiteShare = cpToWinPct(cpWhite);
+
+      const fillEl = document.getElementById('reviewEvalFill');
+      const textEl = document.getElementById('reviewEvalText');
+      fillEl.style.height = `${reviewState.flipped ? (100 - whiteShare) : whiteShare}%`;
+      textEl.textContent = formatCpEval(cpWhite);
+
+      // Eval Graph
+      const svg = document.getElementById('reviewEvalGraph');
+      const total = reviewState.records.length;
+      if (total === 0 || reviewState.analyzed.length === 0) {
+        svg.innerHTML = '<line x1="0" y1="32" x2="320" y2="32" stroke="#404040" stroke-width="1" />';
+        return;
+      }
+
+      const pts = [{ x: 0, y: 32 }];
+      reviewState.analyzed.forEach((item, i) => {
+        const x = ((i + 1) / total) * 320;
+        const winPct = cpToWinPct(item.evalAfterWhite);
+        const y = 64 - (winPct / 100) * 64;
+        pts.push({ x, y, ply: item.ply, grade: item.grade });
+      });
+
+      const polyPoints = `0,32 ${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')} ${pts[pts.length - 1].x.toFixed(1)},32`;
+      const linePoints = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const curX = (ply / total) * 320;
+
+      const markers = pts.filter(p => p.grade && ['mistake', 'blunder'].includes(p.grade))
+        .map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.8" fill="#ffffff" stroke="#000000" stroke-width="1" />`)
+        .join('');
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="320" height="32" fill="#0c2117" />
+        <rect x="0" y="32" width="320" height="32" fill="#06140d" />
+        <polygon points="${polyPoints}" fill="rgba(74,222,128,0.28)" />
+        <polyline points="${linePoints}" fill="none" stroke="#86efac" stroke-width="1.6" />
+        <line x1="0" y1="32" x2="320" y2="32" stroke="#2d5a43" stroke-dasharray="3 3" stroke-width="1" />
+        ${markers}
+        <line x1="${curX.toFixed(1)}" y1="0" x2="${curX.toFixed(1)}" y2="64" stroke="#dcfce7" stroke-width="1.4" />
+      `;
+
+      svg.onclick = (e) => {
+        const rect = svg.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        reviewStepTo(Math.round(ratio * total));
+      };
+    }
+
+    function renderReviewCoachAndSummary() {
+      const m = reviewState.match;
+      const ply = reviewState.currentPly;
+      const analysis = ply > 0 ? reviewState.analyzed[ply - 1] : null;
+
+      document.getElementById('reviewMatchResult').textContent = m ? m.resultText : 'Match Analysis';
+      const wAccStr = reviewState.whiteAccuracy !== null ? reviewState.whiteAccuracy.toFixed(1) + '%' : '--%';
+      const bAccStr = reviewState.blackAccuracy !== null ? reviewState.blackAccuracy.toFixed(1) + '%' : '--%';
+      document.getElementById('revWhiteAccuracyCard').textContent = wAccStr;
+      document.getElementById('revBlackAccuracyCard').textContent = bAccStr;
+
+      if (reviewState.whiteAccuracy !== null && reviewState.blackAccuracy !== null) {
+        const avgAcc = (reviewState.whiteAccuracy + reviewState.blackAccuracy) / 2;
+        const estRating = Math.round(400 + Math.pow(avgAcc / 100, 2.2) * 1800);
+        document.getElementById('reviewGameRating').textContent = `Est. ${estRating}`;
+      } else {
+        document.getElementById('reviewGameRating').textContent = 'Analyzing...';
+      }
+
+      const topIsWhite = reviewState.flipped;
+      document.getElementById('revTopName').textContent = topIsWhite ? 'White' : 'Black';
+      document.getElementById('revBottomName').textContent = topIsWhite ? 'Black' : 'White';
+      document.getElementById('revTopAvatar').textContent = topIsWhite ? '♔' : '♚';
+      document.getElementById('revBottomAvatar').textContent = topIsWhite ? '♚' : '♔';
+      document.getElementById('revTopAcc').textContent = topIsWhite ? wAccStr : bAccStr;
+      document.getElementById('revBottomAcc').textContent = topIsWhite ? bAccStr : wAccStr;
+      document.getElementById('revBottomPlyLabel').textContent = `Move ${ply} / ${reviewState.records.length}`;
+
+      // Coach Card
+      const pill = document.getElementById('coachGradePill');
+      const title = document.getElementById('coachMoveTitle');
+      const delta = document.getElementById('coachEvalDelta');
+      const exp = document.getElementById('coachExplanation');
+      const bestRow = document.getElementById('coachBestMoveRow');
+      const bestSanEl = document.getElementById('coachBestMoveNotation');
+      const arrowBtn = document.getElementById('coachToggleArrowBtn');
+
+      if (!analysis) {
+        pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold grade-best';
+        pill.textContent = 'START';
+        title.textContent = 'Starting Position';
+        delta.textContent = '0.0';
+        exp.textContent = reviewState.analyzing
+          ? 'Evaluating each move to identify inaccuracies, mistakes, blunders, and best lines...'
+          : 'Step through the moves or click "Mistake →" to inspect critical errors and missed tactics.';
+        bestRow.classList.add('hidden');
+      } else {
+        const meta = GRADE_META[analysis.grade];
+        const moveNum = Math.ceil(analysis.ply / 2);
+        const prefix = analysis.color === 'w' ? `${moveNum}.` : `${moveNum}...`;
+        pill.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${meta.cls}`;
+        pill.textContent = `${meta.glyph} ${meta.label.toUpperCase()}`;
+        title.textContent = `${prefix} ${analysis.notation}`;
+        delta.textContent = `${formatCpEval(analysis.evalBeforeWhite)} → ${formatCpEval(analysis.evalAfterWhite)}`;
+        exp.textContent = analysis.explanation;
+
+        if (!movesMatch(analysis.move, analysis.bestMove)) {
+          bestRow.classList.remove('hidden');
+          bestSanEl.textContent = analysis.bestNotation;
+          arrowBtn.textContent = reviewState.showBestArrow ? 'Hide Arrow' : 'Show Arrow';
+        } else {
+          bestRow.classList.add('hidden');
+        }
+      }
+
+      // Classification Breakdown Table
+      const clsContainer = document.getElementById('reviewClassCounts');
+      clsContainer.innerHTML = Object.entries(GRADE_META).map(([key, meta]) => `
+        <div class="grid grid-cols-12 items-center py-1.5">
+          <div class="col-span-6 flex items-center gap-2">
+            <span class="inline-flex items-center justify-center min-w-[22px] h-5 px-1 rounded-full text-[10px] font-bold ${meta.cls}">${meta.glyph}</span>
+            <span class="text-neutral-300">${meta.label}</span>
+          </div>
+          <div class="col-span-3 text-center mono-font text-white">${reviewState.counts.w[key] || 0}</div>
+          <div class="col-span-3 text-center mono-font text-neutral-300">${reviewState.counts.b[key] || 0}</div>
+        </div>
+      `).join('');
+
+      // Nav button disabled states
+      document.getElementById('revStartBtn').disabled = ply <= 0;
+      document.getElementById('revPrevBtn').disabled = ply <= 0;
+      document.getElementById('revNextBtn').disabled = ply >= reviewState.records.length;
+      document.getElementById('revEndBtn').disabled = ply >= reviewState.records.length;
+    }
+
+    function renderReviewMoveList() {
+      const listEl = document.getElementById('reviewMoveList');
+      const items = reviewState.analyzed;
+
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="text-neutral-500 text-center py-8 italic">Preparing move breakdown...</div>';
+        return;
+      }
+
+      const badGrades = new Set(['inaccuracy', 'mistake', 'blunder']);
+      const filtered = reviewState.filter === 'mistakes'
+        ? items.filter(a => badGrades.has(a.grade))
+        : items;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="text-neutral-400 text-center py-8">No inaccuracies, mistakes, or blunders found!</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(a => {
+        const meta = GRADE_META[a.grade];
+        const moveNum = Math.ceil(a.ply / 2);
+        const prefix = a.color === 'w' ? `${moveNum}.` : `${moveNum}...`;
+        const isCurrent = reviewState.currentPly === a.ply;
+
+        return `
+          <button onclick="reviewStepTo(${a.ply})" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition ${isCurrent ? 'bg-neutral-800 border border-neutral-500 text-white' : 'hover:bg-neutral-800/50 text-neutral-300 border border-transparent'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="mono-font text-neutral-500 w-9 shrink-0">${prefix}</span>
+              <span class="mono-font font-semibold truncate">${a.notation}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${a.bestNotation !== a.notation && badGrades.has(a.grade)
+                ? `<span class="text-[10px] text-neutral-400 mono-font">Best: ${a.bestNotation}</span>`
+                : ''}
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${meta.cls}">${meta.glyph} ${meta.label}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderReviewView() {
+      const hasMatch = Boolean(reviewState.match);
+      document.getElementById('reviewEmptyState').classList.toggle('hidden', hasMatch);
+      document.getElementById('reviewWorkspace').classList.toggle('hidden', !hasMatch);
+      if (!hasMatch) return;
+
+      renderReviewBoard();
+      renderReviewEvalBarAndGraph();
+      renderReviewCoachAndSummary();
+      renderReviewMoveList();
+    }
+
+    // Keyboard navigation during Game Review
+    window.addEventListener('keydown', (e) => {
+      if (uiState.activeTab !== 'review' || !reviewState.match) return;
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); reviewStepBy(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); reviewStepBy(1); }
+      else if (e.key === 'Home') { e.preventDefault(); reviewStepTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); reviewStepToEnd(); }
+    });
+
     // Boot application on load
     window.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      updateHeaderStreakUI(false);
       resetGame();
     });
   </script>

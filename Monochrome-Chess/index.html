@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monochrome Chess — Dark Green Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neutral: {
+              50:  '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#a7cbb8',
+              400: '#7aa891',
+              500: '#53826b',
+              600: '#2d5a43',
+              700: '#1f4532',
+              800: '#153224',
+              900: '#0c2117',
+              950: '#06140d'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+  <!-- Top Header -->
+  <header class="w-full border-b border-neutral-800 bg-neutral-950/90 backdrop-blur-md sticky top-0 z-20">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-white text-black flex items-center justify-center font-bold text-lg shadow-sm cursor-pointer" onclick="switchTab('play')">
+          ♞
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight text-white leading-none">MONOCHROME CHESS</h1>
+          <p class="text-[11px] text-neutral-400 tracking-widest uppercase mt-1">Minimalist Strategy</p>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs + Streak Pill -->
+      <div class="flex items-center gap-2 order-3 sm:order-2 w-full sm:w-auto justify-between sm:justify-center">
+        <nav class="inline-flex rounded-lg p-1 bg-neutral-900 border border-neutral-800" aria-label="Primary Tabs">
+          <button id="tabPlayBtn" class="nav-tab nav-tab-active px-3 py-1.5 text-xs rounded-md flex items-center gap-1.5" onclick="switchTab('play')">
+            <span>Play</span>
+          </button>
+          <button id="tabReviewBtn" class="nav-tab px-3 py-1.5 text-xs rounded-md flex items-center gap-1.5" onclick="switchTab('review')">
+            <span>Review</span>
+            <span id="reviewReadyDot" class="hidden w-1.5 h-1.5 rounded-full bg-white"></span>
+          </button>
+          <button id="tabProfileBtn" class="nav-tab px-3 py-1.5 text-xs rounded-md flex items-center gap-1.5" onclick="switchTab('profile')">
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <!-- Consecutive Plays Streak Icon -->
+        <button id="headerStreakBtn" onclick="switchTab('profile')" title="Consecutive Plays Streak" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 hover:border-white transition text-xs font-semibold text-white">
+          <svg id="headerStreakIcon" class="w-4 h-4 text-neutral-400 transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.75 2.25c.41 3.06-1.17 5.2-2.93 7.03-.94.98-1.82 1.9-2.25 3.1-.35.97-.36 2.13.11 3.12-.77-.52-1.36-1.34-1.58-2.32-.99 1.25-1.6 2.86-1.6 4.57 0 3.73 3.14 6.75 7.25 6.75 4.24 0 7.75-3.27 7.75-7.5 0-3.26-1.84-5.73-3.68-7.82-.98-1.12-1.93-2.19-2.41-3.51-.22-.61-.42-1.91-.66-3.42z"/>
+          </svg>
+          <span id="headerStreakCount" class="mono-font">0</span>
+          <span class="hidden md:inline text-[10px] uppercase tracking-wider text-neutral-400">Streak</span>
+        </button>
+      </div>
+
+      <!-- Mode & Difficulty Controls (Play Tab) -->
+      <div id="playHeaderControls" class="flex flex-wrap items-center gap-2 order-2 sm:order-3">
+        <div class="inline-flex rounded-lg p-1 bg-neutral-900 border border-neutral-800" role="group">
+          <button id="modeAiBtn" class="px-3 py-1.5 text-xs rounded-md transition btn-mono-active" onclick="setGameMode('ai')">
+            vs AI
+          </button>
+          <button id="modePvpBtn" class="px-3 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setGameMode('pvp')">
+            2 Players
+          </button>
+        </div>
+
+        <!-- AI Model Selection Dropdown -->
+        <div id="aiModelGroup" class="relative inline-flex items-center">
+          <button id="aiModelSelectBtn" onclick="toggleAiModelDropdown()" class="btn-mono px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 border border-neutral-700 hover:border-white">
+            <span id="aiModelIcon" class="text-sm">⚡</span>
+            <span id="aiModelName" class="font-semibold">DeepMono v4</span>
+            <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="aiModelDropdownMenu" class="hidden absolute top-full mt-1.5 left-0 z-50 w-64 bg-neutral-900 border border-neutral-700 rounded-xl shadow-2xl p-1.5 space-y-1">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div id="difficultyGroup" class="inline-flex rounded-lg p-1 bg-neutral-900 border border-neutral-800">
+          <button id="diffEasyBtn" class="px-2.5 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setDifficulty(1)">
+            Easy
+          </button>
+          <button id="diffMedBtn" class="px-2.5 py-1.5 text-xs rounded-md transition btn-mono-active" onclick="setDifficulty(2)">
+            Medium
+          </button>
+          <button id="diffHardBtn" class="px-2.5 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setDifficulty(3)">
+            Hard
+          </button>
+        </div>
+
+        <button id="sideToggleBtn" class="btn-mono px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5" onclick="togglePlayerSide()" title="Switch your color against AI">
+          <span id="sideIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-white border border-neutral-500 inline-block"></span>
+          <span id="sideIndicatorText">Play: White</span>
+        </button>
+
+        <!-- In-Person AI Live Mode Button -->
+        <button id="inPersonCompanionToggleBtn" onclick="toggleInPersonCompanion()" class="btn-mono px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-neutral-700 hover:border-white text-white">
+          <span class="w-2 h-2 rounded-full bg-neutral-500" id="inPersonLiveDot"></span>
+          <span>In-Person AI</span>
+        </button>
+
+        <!-- Time Control Selector -->
+        <div id="timerGroup" class="inline-flex items-center rounded-lg p-1 bg-neutral-900 border border-neutral-800" role="group" aria-label="Time Control">
+          <span class="px-1.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 hidden md:inline">Time</span>
+          <button id="time10Btn" class="px-2 py-1.5 text-xs rounded-md transition btn-mono-active" onclick="setTimeControl(10)">10m</button>
+          <button id="time20Btn" class="px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setTimeControl(20)">20m</button>
+          <button id="time30Btn" class="px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setTimeControl(30)">30m</button>
+          <button id="time60Btn" class="px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setTimeControl(60)">60m</button>
+          <button id="time0Btn" class="px-2 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setTimeControl(0)" title="No Time Limit">&infin;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Play View -->
+  <main id="playView" class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-8 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 lg:gap-10">
+
+    <!-- Left / Center: Board Column -->
+    <div class="flex flex-col items-center w-full max-w-[560px]">
+      
+      <!-- Top Player Bar (Black by default, or top perspective) -->
+      <div class="w-full flex items-center justify-between bg-neutral-900/90 border border-neutral-800 rounded-lg px-3.5 py-2.5 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div id="topAvatar" class="w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white">
+            ♚
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="topPlayerName" class="text-sm font-medium text-white">Black (AI - Medium)</span>
+              <span id="topTurnBadge" class="hidden px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-white text-black rounded-full">
+                Turn
+              </span>
+            </div>
+            <div id="topCaptured" class="flex items-center flex-wrap gap-0.5 min-h-[18px] mt-0.5 text-neutral-300"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div id="topAdvantage" class="mono-font text-xs text-neutral-400 font-medium"></div>
+          <div id="topClock" class="clock-box clock-inactive border rounded-md px-2.5 py-1 text-sm sm:text-base font-bold min-w-[74px] text-center">10:00</div>
+        </div>
+      </div>
+
+      <!-- Chessboard Container -->
+      <div id="chessBoard" class="chess-board" aria-label="Chess Board"></div>
+
+      <!-- Bottom Player Bar (White by default) -->
+      <div class="w-full flex items-center justify-between bg-neutral-900/90 border border-neutral-800 rounded-lg px-3.5 py-2.5 mt-3">
+        <div class="flex items-center gap-2.5">
+          <div id="bottomAvatar" class="w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black">
+            ♔
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="bottomPlayerName" class="text-sm font-medium text-white">White (You)</span>
+              <span id="bottomTurnBadge" class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-white text-black rounded-full">
+                Turn
+              </span>
+            </div>
+            <div id="bottomCaptured" class="flex items-center flex-wrap gap-0.5 min-h-[18px] mt-0.5 text-neutral-300"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div id="bottomAdvantage" class="mono-font text-xs text-neutral-400 font-medium"></div>
+          <div id="bottomClock" class="clock-box clock-active border rounded-md px-2.5 py-1 text-sm sm:text-base font-bold min-w-[74px] text-center">10:00</div>
+        </div>
+      </div>
+
+      <!-- Primary Action Controls Below Board -->
+      <div class="w-full grid grid-cols-4 gap-2 mt-4">
+        <button id="undoBtn" onclick="undoMove()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+          <span class="hidden sm:inline">Undo</span>
+        </button>
+        <button id="flipBtn" onclick="flipBoard()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+          <span class="hidden sm:inline">Flip</span>
+        </button>
+        <button id="resignBtn" onclick="resignGame()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2z"/></svg>
+          <span class="hidden sm:inline">Resign</span>
+        </button>
+        <button id="resetBtn" onclick="resetGame()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span class="hidden sm:inline">New Game</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Column: Game Status, In-Person AI Companion & Move History -->
+    <aside class="w-full max-w-[560px] lg:w-84 flex flex-col gap-4">
+      
+      <!-- Status Card -->
+      <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Match Status</span>
+          <span id="thinkingBadge" class="hidden text-[11px] font-medium text-white bg-neutral-800 border border-neutral-700 px-2 py-0.5 rounded-full animate-pulse">
+            AI Thinking...
+          </span>
+        </div>
+        <p id="statusMessage" class="text-base font-semibold text-white">White to move</p>
+        <p id="subStatusMessage" class="text-xs text-neutral-400 mt-1">Select a piece to view legal moves.</p>
+        <button id="postGameReviewBtn" onclick="openLatestReview()" class="hidden mt-3 w-full py-2 rounded-lg text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Game Review</span>
+        </button>
+      </div>
+
+      <!-- Real-Time In-Person AI Companion Card -->
+      <div id="inPersonCompanionCard" class="ai-companion-card p-3.5 shadow-xl border border-neutral-700">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-neutral-800">
+          <div class="flex items-center gap-2">
+            <div id="companionAvatar" class="w-6 h-6 rounded-md bg-white text-black flex items-center justify-center text-xs font-bold">
+              ⚡
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span id="companionTitle" class="text-xs font-semibold text-white">In-Person AI Companion</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              </div>
+              <p id="companionSubtitle" class="text-[10px] text-neutral-400">Live Voice & Tactical Banter</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="voiceToggleBtn" onclick="toggleCompanionSpeech()" class="px-2 py-1 rounded text-[10px] font-medium border border-neutral-700 text-neutral-300 hover:text-white" title="Toggle AI Voice Audio">
+              🔊 Voice: ON
+            </button>
+            <button onclick="toggleInPersonCompanion()" class="px-1.5 py-1 text-xs text-neutral-400 hover:text-white" title="Minimize/Close Companion">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Audio Waveform Animation -->
+        <div id="companionWaveform" class="h-6 flex items-center justify-center gap-1 my-1.5 opacity-80">
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.1s; height: 12px;"></span>
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.3s; height: 18px;"></span>
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.2s; height: 10px;"></span>
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.4s; height: 15px;"></span>
+          <span class="w-1 bg-white rounded-full voice-pulse" style="animation-delay: 0.15s; height: 8px;"></span>
+        </div>
+
+        <!-- Live Dialogue Stream -->
+        <div id="companionChatStream" class="space-y-2 max-h-36 overflow-y-auto custom-scroll text-xs p-1">
+          <div class="companion-bubble-ai p-2.5">
+            "I'm seated across from you! Let's play. Make your move or talk to me anytime."
+          </div>
+        </div>
+
+        <!-- Interactive Voice / Text Input -->
+        <form onsubmit="handleUserCompanionMessage(event)" class="mt-2.5 flex items-center gap-1.5 pt-2 border-t border-neutral-800/80">
+          <input id="companionUserInput" type="text" placeholder="Speak or type to your opponent..." class="flex-1 bg-neutral-900 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-white" />
+          <button type="submit" class="btn-mono px-2.5 py-1.5 rounded-lg text-xs font-semibold">Send</button>
+          <button type="button" id="companionMicBtn" onclick="toggleMicInput()" class="btn-mono px-2 py-1.5 rounded-lg text-xs" title="Mic speech recognition">
+            🎙️
+          </button>
+        </form>
+      </div>
+
+      <!-- Move History Log -->
+      <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow-lg flex flex-col h-[320px] lg:h-[430px]">
+        <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-neutral-800">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-300">Move History</span>
+          <span id="moveCountBadge" class="mono-font text-xs text-neutral-500">0 moves</span>
+        </div>
+        
+        <div class="grid grid-cols-12 text-[11px] font-semibold text-neutral-500 pb-1.5 px-2">
+          <div class="col-span-2">#</div>
+          <div class="col-span-5">WHITE</div>
+          <div class="col-span-5">BLACK</div>
+        </div>
+
+        <div id="moveHistoryList" class="flex-1 overflow-y-auto custom-scroll space-y-1 pr-1 mono-font text-xs">
+          <div class="text-neutral-600 text-center py-8 italic font-sans">No moves played yet</div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Profile View -->
+  <section id="profileView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <div id="profileContent" class="space-y-6">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Game Review View (Chess.com-inspired) -->
+  <section id="reviewView" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <div id="reviewEmptyState" class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-10 text-center max-w-lg mx-auto my-8">
+      <div class="w-12 h-12 rounded-xl bg-neutral-800 border border-neutral-700 text-white mx-auto flex items-center justify-center text-2xl mb-4">
+        ★
+      </div>
+      <h2 class="text-lg font-semibold text-white mb-2">No Match Selected for Review</h2>
+      <p class="text-xs text-neutral-400 leading-relaxed mb-6">
+        Finish a chess match (by checkmate, resignation, or draw) to unlock a full Chess.com-style move-by-move Game Review with accuracy scores, mistakes, blunders, and best-move suggestions.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="switchTab('play')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition">
+          Back to Board
+        </button>
+        <button onclick="switchTab('profile')" class="btn-mono px-4 py-2 rounded-lg text-xs font-medium">
+          View Match History
+        </button>
+      </div>
+    </div>
+
+    <div id="reviewWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-12 items-start gap-5 xl:gap-6">
+      <!-- Left Column: Eval Bar + Review Board + Controls -->
+      <div class="lg:col-span-5 flex flex-col items-center w-full max-w-[590px] mx-auto lg:mx-0">
+        <!-- Top Player Bar in Review -->
+        <div class="w-full flex items-center justify-between bg-neutral-900/90 border border-neutral-800 rounded-lg px-3.5 py-2 mb-2.5">
+          <div class="flex items-center gap-2.5">
+            <div id="revTopAvatar" class="w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white">♚</div>
+            <div>
+              <span id="revTopName" class="text-sm font-medium text-white">Black</span>
+              <span id="revTopAcc" class="ml-2 mono-font text-[11px] px-2 py-0.5 rounded bg-neutral-800 border border-neutral-700 text-neutral-200">--%</span>
+            </div>
+          </div>
+          <span id="revTopEvalBadge" class="mono-font text-xs text-neutral-400"></span>
+        </div>
+
+        <!-- Eval Bar + Board Wrapper -->
+        <div class="w-full flex items-stretch justify-start gap-2.5">
+          <div id="reviewEvalBar" class="eval-bar-outer" title="Position Evaluation">
+            <div id="reviewEvalFill" class="eval-bar-fill" style="height: 50%;"></div>
+            <span id="reviewEvalText" class="absolute inset-x-0 top-1.5 text-center mono-font text-[9px] font-bold text-neutral-300 mix-blend-difference pointer-events-none">0.0</span>
+          </div>
+          <div class="relative w-full max-w-[560px]">
+            <div id="reviewBoard" class="chess-board" aria-label="Review Chess Board"></div>
+            <svg id="reviewArrowSvg" class="board-arrow-overlay" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+
+        <!-- Bottom Player Bar in Review -->
+        <div class="w-full flex items-center justify-between bg-neutral-900/90 border border-neutral-800 rounded-lg px-3.5 py-2 mt-2.5">
+          <div class="flex items-center gap-2.5">
+            <div id="revBottomAvatar" class="w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black">♔</div>
+            <div>
+              <span id="revBottomName" class="text-sm font-medium text-white">White</span>
+              <span id="revBottomAcc" class="ml-2 mono-font text-[11px] px-2 py-0.5 rounded bg-white text-black font-semibold">--%</span>
+            </div>
+          </div>
+          <span id="revBottomPlyLabel" class="mono-font text-xs text-neutral-400">Start</span>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="w-full grid grid-cols-6 gap-2 mt-3">
+          <button onclick="reviewStepTo(0)" id="revStartBtn" class="btn-mono py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center" title="Start (Home)">|&lt;</button>
+          <button onclick="reviewStepBy(-1)" id="revPrevBtn" class="btn-mono py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center" title="Previous Move (Left Arrow)">&lt;</button>
+          <button onclick="reviewStepBy(1)" id="revNextBtn" class="btn-mono py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center" title="Next Move (Right Arrow)">&gt;</button>
+          <button onclick="reviewStepToEnd()" id="revEndBtn" class="btn-mono py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center" title="End (End)">&gt;|</button>
+          <button onclick="flipReviewBoard()" class="btn-mono py-2.5 rounded-lg text-xs font-medium flex items-center justify-center" title="Flip Board">Flip</button>
+          <button onclick="jumpToNextMistake()" id="revNextMistakeBtn" class="py-2.5 px-2 rounded-lg text-[11px] font-semibold bg-white text-black hover:bg-neutral-200 transition flex items-center justify-center gap-1" title="Jump to next mistake or blunder">
+            <span>Mistake</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side: Two-Column Match Review Panels (eliminates dead space) -->
+      <aside class="lg:col-span-7 w-full grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        <!-- Middle Column: Accuracy, Eval Graph, Coach Feedback & Classification Breakdown -->
+        <div class="flex flex-col gap-3.5">
+          <!-- Analysis Progress Banner -->
+          <div id="reviewProgressBox" class="hidden bg-neutral-900/90 border border-neutral-700 rounded-xl p-3.5">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-semibold text-white">Analyzing Match...</span>
+              <span id="reviewProgressPct" class="mono-font text-neutral-300">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+              <div id="reviewProgressBar" class="h-full bg-white transition-all duration-150" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Accuracy & Eval Graph Card -->
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow-lg">
+            <div class="flex items-center justify-between mb-2.5">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Game Review</span>
+                <h3 id="reviewMatchResult" class="text-sm font-semibold text-white mt-0.5">Match Analysis</h3>
+              </div>
+              <span id="reviewGameRating" class="mono-font text-[11px] px-2 py-1 rounded-md bg-neutral-800 border border-neutral-700 text-neutral-200">Est. --</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+              <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-2 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-neutral-400">White Accuracy</div>
+                <div id="revWhiteAccuracyCard" class="mono-font text-lg font-bold text-white mt-0.5">--%</div>
+              </div>
+              <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-2 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-neutral-400">Black Accuracy</div>
+                <div id="revBlackAccuracyCard" class="mono-font text-lg font-bold text-white mt-0.5">--%</div>
+              </div>
+            </div>
+
+            <!-- Evaluation Graph -->
+            <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-2">
+              <div class="flex items-center justify-between text-[10px] text-neutral-500 mb-1 px-1">
+                <span>Evaluation Graph</span>
+                <span>Click move to jump</span>
+              </div>
+              <svg id="reviewEvalGraph" class="w-full h-14 cursor-pointer" viewBox="0 0 320 64" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <!-- Chess.com Coach Feedback Card -->
+          <div id="reviewCoachCard" class="bg-neutral-900/90 border border-neutral-700 rounded-xl p-4 shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span id="coachGradePill" class="px-2 py-0.5 rounded-full text-[11px] font-bold grade-best">START</span>
+                <span id="coachMoveTitle" class="mono-font text-sm font-semibold text-white">Starting Position</span>
+              </div>
+              <span id="coachEvalDelta" class="mono-font text-xs text-neutral-400">0.0</span>
+            </div>
+            <p id="coachExplanation" class="text-xs text-neutral-300 leading-relaxed">
+              Step forward through the match or click "Mistake &rarr;" to inspect inaccuracies, mistakes, and blunders.
+            </p>
+            <div id="coachBestMoveRow" class="hidden mt-3 pt-2.5 border-t border-neutral-800 flex items-center justify-between gap-2">
+              <div class="text-xs">
+                <span class="text-neutral-400">Best move: </span>
+                <span id="coachBestMoveNotation" class="mono-font font-semibold text-white"></span>
+              </div>
+              <button id="coachToggleArrowBtn" onclick="toggleBestMoveArrow()" class="btn-mono px-2.5 py-1 rounded text-[11px] font-medium">
+                Hide Arrow
+              </button>
+            </div>
+          </div>
+
+          <!-- Move Classification Breakdown -->
+          <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-3.5 shadow-lg">
+            <div class="grid grid-cols-12 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 pb-1.5 border-b border-neutral-800">
+              <div class="col-span-6">Classification</div>
+              <div class="col-span-3 text-center">White</div>
+              <div class="col-span-3 text-center">Black</div>
+            </div>
+            <div id="reviewClassCounts" class="divide-y divide-neutral-800/60 text-xs mt-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Far-Right Column: Full-Height Move List / Mistakes Filter -->
+        <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow-lg flex flex-col h-[340px] lg:h-[680px]">
+          <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-neutral-800">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-300">Move Breakdown</span>
+            <div class="inline-flex rounded-md p-0.5 bg-neutral-950 border border-neutral-800 text-[10px]">
+              <button id="revFilterAllBtn" onclick="setReviewFilter('all')" class="px-2 py-1 rounded btn-mono-active">All</button>
+              <button id="revFilterMistakesBtn" onclick="setReviewFilter('mistakes')" class="px-2 py-1 rounded text-neutral-400 hover:text-white">Mistakes</button>
+            </div>
+          </div>
+          <div id="reviewMoveList" class="flex-1 overflow-y-auto custom-scroll space-y-1 pr-1 text-xs">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Pawn Promotion Modal -->
+  <div id="promotionModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-neutral-900 border border-neutral-700 rounded-2xl p-6 max-w-xs w-full shadow-2xl text-center">
+      <h2 class="text-base font-semibold text-white mb-1">Promote Pawn</h2>
+      <p class="text-xs text-neutral-400 mb-5">Choose a piece for promotion</p>
+      <div id="promotionChoices" class="grid grid-cols-4 gap-2.5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameOverModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-neutral-900 border border-neutral-600 rounded-2xl p-6 max-w-sm w-full shadow-2xl text-center">
+      <div id="gameOverIcon" class="w-12 h-12 rounded-full bg-white text-black mx-auto flex items-center justify-center text-2xl font-bold mb-3">
+        ♔
+      </div>
+      <h2 id="gameOverTitle" class="text-xl font-bold text-white mb-1">Checkmate</h2>
+      <p id="gameOverSubtitle" class="text-sm text-neutral-300 mb-5">White wins the game.</p>
+      <div class="flex flex-col gap-2.5">
+        <button onclick="openLatestReview()" class="w-full py-2.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-neutral-200 transition flex items-center justify-center gap-1.5">
+          <span>★</span>
+          <span>Game Review (Analyze Mistakes)</span>
+        </button>
+        <div class="flex gap-2.5">
+          <button onclick="closeGameOverModal()" class="btn-mono flex-1 py-2.5 rounded-lg text-xs font-medium">
+            Inspect Board
+          </button>
+          <button onclick="resetGame()" class="btn-mono flex-1 py-2.5 rounded-lg text-xs font-medium">
+            Play Again
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/chess-engine.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/multiplayer.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
