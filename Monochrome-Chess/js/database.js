@@ -1,12 +1,15 @@
 // =========================================================================
-// PROFILE & MATCH STORAGE (LOCAL DATABASE)
+// DATABASE & MULTI-USER STORAGE
 // =========================================================================
-const PROFILE_STORAGE_KEY = 'monochrome_chess_profile_v1';
+const USERS_STORAGE_KEY = 'monochrome_chess_users_v1';
+const CURRENT_SESSION_KEY = 'monochrome_chess_active_session_v1';
+const PROFILE_STORAGE_KEY = 'monochrome_chess_profile_v1'; // Legacy fallback
 const AVATAR_OPTIONS = ['♔', '♕', '♖', '♗', '♘', '♙'];
 
-function createDefaultProfile() {
+function createDefaultProfile(email = 'player@monochrome.chess', name = 'Player') {
   return {
-    name: 'Player',
+    email: email.toLowerCase(),
+    name: name,
     avatar: '♔',
     createdAt: new Date().toISOString(),
     stats: {
@@ -45,15 +48,88 @@ let profileState = createDefaultProfile();
 let profileEditOpen = false;
 let profileConfirmReset = false;
 
+// -------------------------------------------------------------------------
+// USERS DATABASE ACCESSORS
+// -------------------------------------------------------------------------
+function getStoredUsers() {
+  try {
+    const raw = localStorage.getItem(USERS_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (err) {
+    console.warn('Failed to parse users database:', err);
+    return {};
+  }
+}
+
+function saveStoredUsers(users) {
+  try {
+    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+  } catch (err) {
+    console.warn('Failed to save users database:', err);
+  }
+}
+
+function getActiveSessionEmail() {
+  try {
+    return localStorage.getItem(CURRENT_SESSION_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
+function setActiveSessionEmail(email) {
+  try {
+    if (email) {
+      localStorage.setItem(CURRENT_SESSION_KEY, email.toLowerCase());
+    } else {
+      localStorage.removeItem(CURRENT_SESSION_KEY);
+    }
+  } catch (err) {
+    console.warn('Failed to set active session:', err);
+  }
+}
+
+// -------------------------------------------------------------------------
+// LOAD & SAVE PROFILE (BOUND TO CURRENT USER IN DATABASE)
+// -------------------------------------------------------------------------
 function loadProfile() {
   try {
+    const activeEmail = getActiveSessionEmail();
+    const users = getStoredUsers();
+
+    if (activeEmail && users[activeEmail]) {
+      const user = users[activeEmail];
+      const def = createDefaultProfile(user.email, user.profile?.name || user.email.split('@')[0]);
+      profileState = {
+        ...def,
+        ...(user.profile || {}),
+        email: user.email,
+        stats: {
+          ...def.stats,
+          ...(user.profile?.stats || {}),
+          asWhite: { ...def.stats.asWhite, ...(user.profile?.stats?.asWhite || {}) },
+          asBlack: { ...def.stats.asBlack, ...(user.profile?.stats?.asBlack || {}) },
+          byMode: {
+            ai1: { ...def.stats.byMode.ai1, ...(user.profile?.stats?.byMode?.ai1 || {}) },
+            ai2: { ...def.stats.byMode.ai2, ...(user.profile?.stats?.byMode?.ai2 || {}) },
+            ai3: { ...def.stats.byMode.ai3, ...(user.profile?.stats?.byMode?.ai3 || {}) },
+            pvp: { ...def.stats.byMode.pvp, ...(user.profile?.stats?.byMode?.pvp || {}) }
+          }
+        },
+        streak: { ...def.streak, ...(user.profile?.streak || {}) },
+        recentMatches: Array.isArray(user.profile?.recentMatches) ? user.profile.recentMatches : []
+      };
+      return;
+    }
+
+    // Fallback to legacy single-user storage if no session exists yet
     const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
     if (!raw) {
-      profileState = createDefaultProfile();
+      profileState = createDefaultProfile('guest@monochrome.chess', 'Guest Player');
       return;
     }
     const parsed = JSON.parse(raw);
-    const def = createDefaultProfile();
+    const def = createDefaultProfile(parsed.email || 'guest@monochrome.chess', parsed.name || 'Player');
     profileState = {
       ...def,
       ...parsed,
@@ -80,12 +156,19 @@ function loadProfile() {
 
 function saveProfile() {
   try {
+    const activeEmail = getActiveSessionEmail();
+    const users = getStoredUsers();
+
+    if (activeEmail && users[activeEmail]) {
+      users[activeEmail].profile = profileState;
+      saveStoredUsers(users);
+    }
+    // Also update legacy key for backward compatibility
     localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileState));
   } catch (err) {
     console.warn('Failed to save profile:', err);
   }
 }
-
 
 function getLocalDateKey(date = new Date()) {
   const y = date.getFullYear();
@@ -101,7 +184,6 @@ function getPlayerRankTitle(stats) {
   if (stats.played >= 1) return 'Contender';
   return 'Initiate';
 }
-
 
 function recordCompletedMatch(winnerColor, reason) {
   const isAi = uiState.mode === 'ai';
@@ -185,7 +267,8 @@ function recordCompletedMatch(winnerColor, reason) {
   }
 
   uiState.latestMatchId = matchId;
-  document.getElementById('reviewReadyDot').classList.remove('hidden');
+  const dot = document.getElementById('reviewReadyDot');
+  if (dot) dot.classList.remove('hidden');
 
   saveProfile();
   updateHeaderStreakUI(true);
@@ -193,4 +276,3 @@ function recordCompletedMatch(winnerColor, reason) {
     renderProfileView();
   }
 }
-

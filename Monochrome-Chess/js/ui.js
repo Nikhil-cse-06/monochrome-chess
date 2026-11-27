@@ -405,10 +405,22 @@ function renderProfileView() {
                 <h2 class="text-xl font-bold text-white">${escapeHtml(profileState.name)}</h2>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-neutral-800 border border-neutral-700 text-neutral-200">${rankTitle}</span>
               </div>
-              <p class="text-xs text-neutral-400 mt-1">Member since ${joinedDate} &middot; ${st.totalMovesPlayed} moves played</p>
+              <p class="text-xs text-neutral-400 mt-1">
+                ${profileState.email ? `<span class="text-emerald-300/80 mr-2">✉ ${escapeHtml(profileState.email)}</span>` : ''}
+                Member since ${joinedDate} &middot; ${st.totalMovesPlayed} moves played
+              </p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            ${getActiveSessionEmail() ? `
+              <button onclick="handleLogout()" class="btn-mono px-3 py-1.5 rounded-lg text-xs font-medium text-rose-300 hover:text-white hover:border-rose-500">
+                Sign Out
+              </button>
+            ` : `
+              <button onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-sm">
+                Sign In / Register
+              </button>
+            `}
             <button onclick="toggleProfileEdit()" class="btn-mono px-3 py-1.5 rounded-lg text-xs font-medium">
               ${profileEditOpen ? 'Cancel' : 'Edit Profile'}
             </button>
@@ -1274,5 +1286,6 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('DOMContentLoaded', () => {
   loadProfile();
   updateHeaderStreakUI(false);
+  checkInitialAuth();
   resetGame();
 });
