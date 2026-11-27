@@ -19,7 +19,11 @@ function openPromotionModal(promoMoves) {
     btn.innerHTML = `<div class="w-11 h-11">${PIECE_SVGS[color + type]}</div><span class="text-[10px] text-neutral-300 mt-1 font-medium">${type}</span>`;
     btn.onclick = () => {
       closePromotionModal();
-      executeMove(move);
+      if (uiState.mode === 'online') {
+        handleOnlineMoveAttempt(move);
+      } else {
+        executeMove(move);
+      }
     };
     container.appendChild(btn);
   });
@@ -130,6 +134,11 @@ function updatePlayerHeaders() {
 
   const getLabel = (color) => {
     const colorName = color === 'w' ? 'White' : 'Black';
+    if (uiState.mode === 'online') {
+      return color === onlineState.myColor
+        ? `${colorName} (${profileState.name || 'You'})`
+        : `${colorName} (${onlineState.opponentName || 'Opponent'})`;
+    }
     if (uiState.mode === 'pvp') {
       return `${colorName} (Player ${color === 'w' ? '1' : '2'})`;
     }
@@ -359,9 +368,11 @@ function renderProfileView() {
           : m.outcome === 'drawn'
             ? 'bg-neutral-700 text-white'
             : 'bg-neutral-950 text-neutral-400 border border-neutral-700';
-        const modeLabel = m.mode === 'pvp'
-          ? '2 Players (White)'
-          : `vs AI (${['', 'Easy', 'Medium', 'Hard'][m.difficulty]} · ${m.playerSide === 'w' ? 'White' : 'Black'})`;
+        const modeLabel = m.mode === 'online'
+          ? `Online (vs ${escapeHtml(m.opponent || 'Opponent')} · ${m.playerSide === 'w' ? 'White' : 'Black'})`
+          : m.mode === 'pvp'
+            ? '2 Players (White)'
+            : `vs AI (${['', 'Easy', 'Medium', 'Hard'][m.difficulty]} · ${m.playerSide === 'w' ? 'White' : 'Black'})`;
         const tcLabel = m.timeControlMinutes ? `${m.timeControlMinutes}m` : 'No Limit';
         const dateStr = new Date(m.timestamp).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         const accBadge = m.accuracy !== null
@@ -534,7 +545,8 @@ function renderProfileView() {
           ${renderBreakdownRow('vs AI · Easy', st.byMode.ai1)}
           ${renderBreakdownRow('vs AI · Medium', st.byMode.ai2)}
           ${renderBreakdownRow('vs AI · Hard', st.byMode.ai3)}
-          ${renderBreakdownRow('2 Players (White)', st.byMode.pvp)}
+          ${renderBreakdownRow('2 Players (Local)', st.byMode.pvp)}
+          ${st.byMode.online ? renderBreakdownRow('Online Multiplayer', st.byMode.online) : ''}
         </div>
         <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-neutral-800">
           <div class="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
@@ -1287,5 +1299,6 @@ window.addEventListener('DOMContentLoaded', () => {
   loadProfile();
   updateHeaderStreakUI(false);
   checkInitialAuth();
+  checkUrlRoomInvite();
   resetGame();
 });

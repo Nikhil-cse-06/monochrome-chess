@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 
   <!-- Top Header -->
@@ -86,6 +87,10 @@
           </button>
           <button id="modePvpBtn" class="px-3 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white" onclick="setGameMode('pvp')">
             2 Players
+          </button>
+          <button id="modeOnlineBtn" class="px-3 py-1.5 text-xs rounded-md transition text-neutral-300 hover:text-white flex items-center gap-1" onclick="setGameMode('online')">
+            <span>🌐</span>
+            <span>Online</span>
           </button>
         </div>
 
@@ -191,7 +196,7 @@
       </div>
 
       <!-- Primary Action Controls Below Board -->
-      <div class="w-full grid grid-cols-4 gap-2 mt-4">
+      <div id="regularActionControls" class="w-full grid grid-cols-4 gap-2 mt-4">
         <button id="undoBtn" onclick="undoMove()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
           <span class="hidden sm:inline">Undo</span>
@@ -209,10 +214,65 @@
           <span class="hidden sm:inline">New Game</span>
         </button>
       </div>
+
+      <!-- Online In-Game Action & Chat Controls Below Board -->
+      <div id="onlineInGameControls" class="hidden w-full space-y-3 mt-4">
+        <!-- Opponent Disconnect Warning Banner -->
+        <div id="opponentDisconnectBanner" class="hidden p-3 rounded-xl bg-rose-950/80 border border-rose-700/80 text-xs text-rose-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="animate-pulse">⚠</span>
+            <span>Opponent disconnected. Waiting <span id="disconnectCountdown" class="font-bold mono-font">60s</span>...</span>
+          </div>
+          <button id="claimWinBtn" onclick="claimWinAfterTimeout()" class="hidden px-2.5 py-1 rounded bg-white text-black font-semibold text-[11px] hover:bg-neutral-200">
+            Claim Win
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="offerOnlineDraw()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5" title="Offer Draw to Opponent">
+            <span>🤝</span>
+            <span>Offer Draw</span>
+          </button>
+          <button onclick="resignOnlineGame()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 text-rose-300 hover:text-white" title="Resign Match">
+            <span>🏳</span>
+            <span>Resign</span>
+          </button>
+          <button onclick="offerOnlineRematch()" class="btn-mono py-2.5 px-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5" title="Rematch (Swap colors)">
+            <span>🔄</span>
+            <span>Rematch</span>
+          </button>
+        </div>
+
+        <!-- Quick Reactions & Chat Strip -->
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-[10px] uppercase font-semibold text-neutral-400">
+            <span>Quick Reactions</span>
+            <span id="onlineConnectionBadge" class="inline-flex items-center gap-1 text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Connected
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="sendQuickReaction('Good luck! ♟')" class="px-2 py-1 rounded-md text-[11px] bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition">Good luck! ♟</button>
+            <button onclick="sendQuickReaction('Nice move! 👏')" class="px-2 py-1 rounded-md text-[11px] bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition">Nice move! 👏</button>
+            <button onclick="sendQuickReaction('Oops! 😅')" class="px-2 py-1 rounded-md text-[11px] bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition">Oops! 😅</button>
+            <button onclick="sendQuickReaction('Thinking... 🤔')" class="px-2 py-1 rounded-md text-[11px] bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition">Thinking... 🤔</button>
+            <button onclick="sendQuickReaction('Good game! 🤝')" class="px-2 py-1 rounded-md text-[11px] bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition">Good game! 🤝</button>
+            <button onclick="sendQuickReaction('Well played! 🏆')" class="px-2 py-1 rounded-md text-[11px] bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition">Well played! 🏆</button>
+          </div>
+          <div id="onlineChatLog" class="max-h-24 overflow-y-auto bg-neutral-950/70 border border-neutral-800/80 rounded-lg p-2 font-mono text-xs space-y-0.5">
+            <div class="text-[10px] text-neutral-500 italic">Messages and reactions will appear here.</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Right Column: Game Status, In-Person AI Companion & Move History -->
     <aside class="w-full max-w-[560px] lg:w-84 flex flex-col gap-4">
+      
+      <!-- Online Multiplayer Lobby Card (Shown in Online mode when waiting or not connected) -->
+      <div id="onlineLobbyCard" class="hidden">
+        <!-- Dynamically rendered by renderOnlineLobby() -->
+      </div>
       
       <!-- Status Card -->
       <div class="bg-neutral-900/90 border border-neutral-800 rounded-xl p-4 shadow-lg">
@@ -532,8 +592,8 @@
   <script src="js/chess-engine.js"></script>
   <script src="js/database.js"></script>
   <script src="js/auth.js"></script>
-  <script src="js/multiplayer.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/multiplayer.js"></script>
   <script src="js/ui.js"></script>
 </body>
 </html>

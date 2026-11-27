@@ -420,6 +420,10 @@ function triggerAiIfNeeded() {
 function handleSquareClick(r, c) {
   if (gameState.gameOver || uiState.aiThinking) return;
   if (uiState.mode === 'ai' && gameState.turn !== uiState.playerSide) return;
+  if (uiState.mode === 'online') {
+    if (!onlineState.opponentConnected) return;
+    if (gameState.turn !== onlineState.myColor) return;
+  }
 
   // Check if clicked square is a legal destination for currently selected piece
   const matchingMoves = uiState.legalMovesForSelected.filter(m => m.to.r === r && m.to.c === c);
@@ -427,7 +431,11 @@ function handleSquareClick(r, c) {
     if (matchingMoves.length > 1 && matchingMoves[0].promotion) {
       openPromotionModal(matchingMoves);
     } else {
-      executeMove(matchingMoves[0]);
+      if (uiState.mode === 'online') {
+        handleOnlineMoveAttempt(matchingMoves[0]);
+      } else {
+        executeMove(matchingMoves[0]);
+      }
     }
     return;
   }

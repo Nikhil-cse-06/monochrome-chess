@@ -23,7 +23,8 @@ function createDefaultProfile(email = 'player@monochrome.chess', name = 'Player'
         ai1: { played: 0, won: 0, lost: 0, drawn: 0 },
         ai2: { played: 0, won: 0, lost: 0, drawn: 0 },
         ai3: { played: 0, won: 0, lost: 0, drawn: 0 },
-        pvp: { played: 0, won: 0, lost: 0, drawn: 0 }
+        pvp: { played: 0, won: 0, lost: 0, drawn: 0 },
+        online: { played: 0, won: 0, lost: 0, drawn: 0 }
       },
       checkmatesDelivered: 0,
       totalMovesPlayed: 0,
@@ -187,7 +188,8 @@ function getPlayerRankTitle(stats) {
 
 function recordCompletedMatch(winnerColor, reason) {
   const isAi = uiState.mode === 'ai';
-  const userColor = isAi ? uiState.playerSide : 'w';
+  const isOnline = uiState.mode === 'online';
+  const userColor = isAi ? uiState.playerSide : (isOnline ? onlineState.myColor : 'w');
   let outcome = 'drawn';
   if (winnerColor) {
     outcome = winnerColor === userColor ? 'won' : 'lost';
@@ -201,7 +203,10 @@ function recordCompletedMatch(winnerColor, reason) {
   st[sideKey].played += 1;
   st[sideKey][outcome] += 1;
 
-  const modeKey = isAi ? `ai${uiState.difficulty}` : 'pvp';
+  const modeKey = isAi ? `ai${uiState.difficulty}` : (isOnline ? 'online' : 'pvp');
+  if (!st.byMode[modeKey]) {
+    st.byMode[modeKey] = { played: 0, won: 0, lost: 0, drawn: 0 };
+  }
   st.byMode[modeKey].played += 1;
   st.byMode[modeKey][outcome] += 1;
 
@@ -248,6 +253,7 @@ function recordCompletedMatch(winnerColor, reason) {
     timestamp: new Date().toISOString(),
     mode: uiState.mode,
     difficulty: uiState.difficulty,
+    opponent: isOnline ? (onlineState.opponentName || 'Online Player') : (isAi ? (AI_MODELS[uiState.selectedAiModel]?.name || 'AI') : 'Player 2'),
     playerSide: userColor,
     timeControlMinutes: gameState.timeControlMinutes,
     outcome,
