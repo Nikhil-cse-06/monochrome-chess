@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monochrome Chess — Dark Green Edition</title>
+  <title>Monochrome Chess</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('monochrome_chess_theme_v1');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -11,17 +21,17 @@
         extend: {
           colors: {
             neutral: {
-              50:  '#f0fdf4',
-              100: '#dcfce7',
-              200: '#bbf7d0',
-              300: '#a7cbb8',
-              400: '#7aa891',
-              500: '#53826b',
-              600: '#2d5a43',
-              700: '#1f4532',
-              800: '#153224',
-              900: '#0c2117',
-              950: '#06140d'
+              50:  'rgb(var(--n-50) / <alpha-value>)',
+              100: 'rgb(var(--n-100) / <alpha-value>)',
+              200: 'rgb(var(--n-200) / <alpha-value>)',
+              300: 'rgb(var(--n-300) / <alpha-value>)',
+              400: 'rgb(var(--n-400) / <alpha-value>)',
+              500: 'rgb(var(--n-500) / <alpha-value>)',
+              600: 'rgb(var(--n-600) / <alpha-value>)',
+              700: 'rgb(var(--n-700) / <alpha-value>)',
+              800: 'rgb(var(--n-800) / <alpha-value>)',
+              900: 'rgb(var(--n-900) / <alpha-value>)',
+              950: 'rgb(var(--n-950) / <alpha-value>)'
             }
           }
         }
@@ -39,7 +49,7 @@
   <header class="w-full border-b border-neutral-800 bg-neutral-950/90 backdrop-blur-md sticky top-0 z-20">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded bg-white text-black flex items-center justify-center font-bold text-lg shadow-sm cursor-pointer" onclick="switchTab('play')">
+        <div class="brand-logo-badge w-8 h-8 rounded bg-white text-black flex items-center justify-center font-bold text-lg shadow-sm cursor-pointer" onclick="switchTab('play')">
           ♞
         </div>
         <div>
@@ -71,6 +81,18 @@
           <span id="headerStreakCount" class="mono-font">0</span>
           <span class="hidden md:inline text-[10px] uppercase tracking-wider text-neutral-400">Streak</span>
         </button>
+
+        <!-- Theme Switcher (Light / Dark) -->
+        <div class="inline-flex rounded-lg p-1 bg-neutral-900 border border-neutral-800" role="group" aria-label="Theme Switcher">
+          <button id="themeLightBtn" onclick="setTheme('light')" title="Switch to Light Theme" class="px-2.5 py-1 text-xs rounded-md transition text-neutral-300 hover:text-white flex items-center gap-1">
+            <span>☀️</span>
+            <span class="hidden md:inline">Light</span>
+          </button>
+          <button id="themeDarkBtn" onclick="setTheme('dark')" title="Switch to Dark Theme" class="px-2.5 py-1 text-xs rounded-md transition btn-mono-active flex items-center gap-1">
+            <span>🌙</span>
+            <span class="hidden md:inline">Dark</span>
+          </button>
+        </div>
 
         <!-- User Authentication & Profile Pill -->
         <button id="headerUserBtn" onclick="openAuthModal('login')" title="Sign in or register" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-700/60 hover:border-emerald-400 transition text-xs font-semibold text-emerald-100">
@@ -395,7 +417,7 @@
         <!-- Top Player Bar in Review -->
         <div class="w-full flex items-center justify-between bg-neutral-900/90 border border-neutral-800 rounded-lg px-3.5 py-2 mb-2.5">
           <div class="flex items-center gap-2.5">
-            <div id="revTopAvatar" class="w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white">♚</div>
+            <div id="revTopAvatar" class="chess-avatar-b w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white">♚</div>
             <div>
               <span id="revTopName" class="text-sm font-medium text-white">Black</span>
               <span id="revTopAcc" class="ml-2 mono-font text-[11px] px-2 py-0.5 rounded bg-neutral-800 border border-neutral-700 text-neutral-200">--%</span>
@@ -419,7 +441,7 @@
         <!-- Bottom Player Bar in Review -->
         <div class="w-full flex items-center justify-between bg-neutral-900/90 border border-neutral-800 rounded-lg px-3.5 py-2 mt-2.5">
           <div class="flex items-center gap-2.5">
-            <div id="revBottomAvatar" class="w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black">♔</div>
+            <div id="revBottomAvatar" class="chess-avatar-w w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black">♔</div>
             <div>
               <span id="revBottomName" class="text-sm font-medium text-white">White</span>
               <span id="revBottomAcc" class="ml-2 mono-font text-[11px] px-2 py-0.5 rounded bg-white text-black font-semibold">--%</span>

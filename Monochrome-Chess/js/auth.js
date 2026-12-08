@@ -208,7 +208,7 @@ function renderAuthModal() {
   container.innerHTML = `
     <!-- Modal Header -->
     <div class="text-center mb-6">
-      <div class="w-12 h-12 rounded-xl bg-emerald-700/30 border border-emerald-500/40 text-emerald-300 mx-auto flex items-center justify-center text-2xl font-bold mb-3 shadow-inner">
+      <div class="theme-auth-icon w-12 h-12 rounded-xl bg-emerald-700/30 border border-emerald-500/40 text-emerald-300 mx-auto flex items-center justify-center text-2xl font-bold mb-3 shadow-inner">
         ♞
       </div>
       <h2 class="text-xl font-bold tracking-tight text-white mb-1">

@@ -35,6 +35,7 @@ let uiState = {
   timeControlMinutes: 10, // 10, 20, 30, 60, or 0 (unlimited)
   timerInterval: null,
   flipped: false,
+  theme: 'dark',       // 'dark' | 'light'
   selectedSquare: null,
   legalMovesForSelected: [],
   pendingPromotion: null,

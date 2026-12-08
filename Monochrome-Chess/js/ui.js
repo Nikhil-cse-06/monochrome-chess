@@ -1,6 +1,48 @@
 // =========================================================================
 // BOARD RENDERING, PROFILE VIEW, GAME REVIEW UI & BOOTSTRAP
 // =========================================================================
+// =========================================================================
+// THEME SWITCHING (LIGHT / DARK)
+// =========================================================================
+const THEME_STORAGE_KEY = 'monochrome_chess_theme_v1';
+
+function loadTheme() {
+  let theme = 'dark';
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') {
+      theme = saved;
+    }
+  } catch (e) {}
+  setTheme(theme, false);
+}
+
+function setTheme(theme, persist = true) {
+  const next = theme === 'light' ? 'light' : 'dark';
+  uiState.theme = next;
+  if (typeof document !== 'undefined' && document.documentElement && typeof document.documentElement.setAttribute === 'function') {
+    document.documentElement.setAttribute('data-theme', next);
+  }
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch (e) {}
+  }
+  applyThemeUI(next);
+  if (uiState.activeTab === 'review' && typeof reviewState !== 'undefined' && reviewState.match) {
+    renderReviewEvalBarAndGraph();
+  }
+}
+
+function applyThemeUI(theme) {
+  const lightBtn = document.getElementById('themeLightBtn');
+  const darkBtn = document.getElementById('themeDarkBtn');
+  const activeCls = 'px-2.5 py-1 text-xs rounded-md transition btn-mono-active flex items-center gap-1';
+  const inactiveCls = 'px-2.5 py-1 text-xs rounded-md transition text-neutral-300 hover:text-white flex items-center gap-1';
+  if (lightBtn) lightBtn.className = theme === 'light' ? activeCls : inactiveCls;
+  if (darkBtn) darkBtn.className = theme === 'dark' ? activeCls : inactiveCls;
+}
+
 function flipBoard() {
   uiState.flipped = !uiState.flipped;
   renderAll();
@@ -154,14 +196,14 @@ function updatePlayerHeaders() {
   const bottomAvatar = document.getElementById('bottomAvatar');
 
   if (topColor === 'w') {
-    topAvatar.className = 'w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black';
+    topAvatar.className = 'chess-avatar-w w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black';
     topAvatar.textContent = '♔';
-    bottomAvatar.className = 'w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white';
+    bottomAvatar.className = 'chess-avatar-b w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white';
     bottomAvatar.textContent = '♚';
   } else {
-    topAvatar.className = 'w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white';
+    topAvatar.className = 'chess-avatar-b w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white';
     topAvatar.textContent = '♚';
-    bottomAvatar.className = 'w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black';
+    bottomAvatar.className = 'chess-avatar-w w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black';
     bottomAvatar.textContent = '♔';
   }
 
@@ -467,16 +509,16 @@ function renderProfileView() {
             ${st.played === 0
               ? `<div class="w-full h-full bg-neutral-800/40"></div>`
               : `
-                <div style="width: ${barW}%" class="h-full bg-white transition-all duration-300" title="Wins: ${st.won}"></div>
-                <div style="width: ${barD}%" class="h-full bg-neutral-500 transition-all duration-300" title="Draws: ${st.drawn}"></div>
-                <div style="width: ${barL}%" class="h-full bg-neutral-800 transition-all duration-300" title="Losses: ${st.lost}"></div>
+                <div style="width: ${barW}%" class="theme-win-bar h-full bg-white transition-all duration-300" title="Wins: ${st.won}"></div>
+                <div style="width: ${barD}%" class="theme-draw-bar h-full bg-neutral-500 transition-all duration-300" title="Draws: ${st.drawn}"></div>
+                <div style="width: ${barL}%" class="theme-loss-bar h-full bg-neutral-800 transition-all duration-300" title="Losses: ${st.lost}"></div>
               `
             }
           </div>
           <div class="flex items-center gap-4 text-[11px] text-neutral-400 mt-2">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-white inline-block"></span>Won</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-neutral-500 inline-block"></span>Drawn</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-neutral-800 border border-neutral-700 inline-block"></span>Lost</span>
+            <span class="inline-flex items-center gap-1.5"><span class="theme-win-bar w-2.5 h-2.5 rounded-sm bg-white inline-block"></span>Won</span>
+            <span class="inline-flex items-center gap-1.5"><span class="theme-draw-bar w-2.5 h-2.5 rounded-sm bg-neutral-500 inline-block"></span>Drawn</span>
+            <span class="inline-flex items-center gap-1.5"><span class="theme-loss-bar w-2.5 h-2.5 rounded-sm bg-neutral-800 border border-neutral-700 inline-block"></span>Lost</span>
           </div>
         </div>
       </div>
@@ -1128,14 +1170,22 @@ function renderReviewEvalBarAndGraph() {
     .map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.8" fill="#ffffff" stroke="#000000" stroke-width="1" />`)
     .join('');
 
+  const isLightTheme = uiState.theme === 'light';
+  const topRectFill = isLightTheme ? '#f2f8f4' : '#0c2117';
+  const botRectFill = isLightTheme ? '#dcebe2' : '#06140d';
+  const polyFill = isLightTheme ? 'rgba(21,128,61,0.22)' : 'rgba(74,222,128,0.28)';
+  const lineStroke = isLightTheme ? '#15803d' : '#86efac';
+  const midStroke = isLightTheme ? '#86b298' : '#2d5a43';
+  const curStroke = isLightTheme ? '#062814' : '#dcfce7';
+
   svg.innerHTML = `
-    <rect x="0" y="0" width="320" height="32" fill="#0c2117" />
-    <rect x="0" y="32" width="320" height="32" fill="#06140d" />
-    <polygon points="${polyPoints}" fill="rgba(74,222,128,0.28)" />
-    <polyline points="${linePoints}" fill="none" stroke="#86efac" stroke-width="1.6" />
-    <line x1="0" y1="32" x2="320" y2="32" stroke="#2d5a43" stroke-dasharray="3 3" stroke-width="1" />
+    <rect x="0" y="0" width="320" height="32" fill="${topRectFill}" />
+    <rect x="0" y="32" width="320" height="32" fill="${botRectFill}" />
+    <polygon points="${polyPoints}" fill="${polyFill}" />
+    <polyline points="${linePoints}" fill="none" stroke="${lineStroke}" stroke-width="1.6" />
+    <line x1="0" y1="32" x2="320" y2="32" stroke="${midStroke}" stroke-dasharray="3 3" stroke-width="1" />
     ${markers}
-    <line x1="${curX.toFixed(1)}" y1="0" x2="${curX.toFixed(1)}" y2="64" stroke="#dcfce7" stroke-width="1.4" />
+    <line x1="${curX.toFixed(1)}" y1="0" x2="${curX.toFixed(1)}" y2="64" stroke="${curStroke}" stroke-width="1.4" />
   `;
 
   svg.onclick = (e) => {
@@ -1165,10 +1215,18 @@ function renderReviewCoachAndSummary() {
   }
 
   const topIsWhite = reviewState.flipped;
+  const revTopAv = document.getElementById('revTopAvatar');
+  const revBotAv = document.getElementById('revBottomAvatar');
   document.getElementById('revTopName').textContent = topIsWhite ? 'White' : 'Black';
   document.getElementById('revBottomName').textContent = topIsWhite ? 'Black' : 'White';
-  document.getElementById('revTopAvatar').textContent = topIsWhite ? '♔' : '♚';
-  document.getElementById('revBottomAvatar').textContent = topIsWhite ? '♚' : '♔';
+  revTopAv.textContent = topIsWhite ? '♔' : '♚';
+  revBotAv.textContent = topIsWhite ? '♚' : '♔';
+  revTopAv.className = topIsWhite
+    ? 'chess-avatar-w w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black'
+    : 'chess-avatar-b w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white';
+  revBotAv.className = topIsWhite
+    ? 'chess-avatar-b w-7 h-7 rounded-md bg-neutral-950 border border-neutral-600 flex items-center justify-center text-xs font-bold text-white'
+    : 'chess-avatar-w w-7 h-7 rounded-md bg-white border border-neutral-300 flex items-center justify-center text-xs font-bold text-black';
   document.getElementById('revTopAcc').textContent = topIsWhite ? wAccStr : bAccStr;
   document.getElementById('revBottomAcc').textContent = topIsWhite ? bAccStr : wAccStr;
   document.getElementById('revBottomPlyLabel').textContent = `Move ${ply} / ${reviewState.records.length}`;
@@ -1296,6 +1354,7 @@ window.addEventListener('keydown', (e) => {
 
 // Boot application on load
 window.addEventListener('DOMContentLoaded', () => {
+  loadTheme();
   loadProfile();
   updateHeaderStreakUI(false);
   checkInitialAuth();
